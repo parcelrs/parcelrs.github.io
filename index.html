@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parcel: your code, servers and deploys in one app</title>
-<meta name="description" content="Parcel is a free desktop app for developers: see what changed in your code, upload it to your server or deploy it, and run your AI coding agents, all in one window.">
-<meta property="og:title" content="Parcel: your code, servers and deploys in one app">
-<meta property="og:description" content="FTP client + Git app + Terminal + Deploy dashboard = Parcel. Free and open source.">
+<title>Parcel: the desktop app for your coding agents, from prompt to production</title>
+<meta name="description" content="Parcel shows which of your Claude Code and Codex agents is waiting for you, lets one agent review another, switches accounts near a limit, and ships the result to your server or the cloud. Free, open source, native.">
+<meta property="og:title" content="Parcel: the desktop app for your coding agents, from prompt to production">
+<meta property="og:description" content="Know which agent is waiting, let another agent check its work, and ship it. Free, open source, native Rust.">
 <meta property="og:image" content="https://parcelrs.github.io/assets/banner.png">
 <meta property="og:image:width" content="2560">
 <meta property="og:image:height" content="1280">
@@ -194,6 +194,18 @@ details.talks td:first-child { color: var(--ink); font-weight: 600; width: 40%; 
 .get .first-open { margin-top: 18px; max-width: 640px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.85); }
 .get .first-open b { color: #fff; }
 .get .first-open code { font: 13.5px/1 var(--mono); color: #fff; }
+.hooks { padding-top: 72px; }
+.hook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .hook-grid { grid-template-columns: 1fr; } }
+.hook { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; background: var(--bg-2); color: var(--ink-2); text-decoration: none; font-size: 16px; line-height: 1.5; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, background .25s ease; }
+.hook b { color: var(--ink); font: 700 20px/1.25 var(--sans); letter-spacing: -.01em; }
+.hook:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.08), 0 0 0 1px var(--rule); }
+.hook .hk-n { font: 600 12px/1 var(--mono); color: var(--orange); letter-spacing: .06em; }
+.get details.src { margin-top: 40px; }
+.get details.src summary { cursor: pointer; font-weight: 600; color: #fff; list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.get details.src summary::-webkit-details-marker { display: none; }
+.get details.src summary::before { content: "›"; display: inline-block; transition: transform .2s ease; font-size: 20px; line-height: 1; }
+.get details.src[open] summary::before { transform: rotate(90deg); }
 .get .dl-other { margin-top: 12px; font-size: 14.5px; color: rgba(255,255,255,.8); }
 .get .dl-other a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
 .get .dl-other a:hover { text-decoration-color: #fff; }
@@ -204,8 +216,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: cent
 footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 footer a { color: var(--ink-2); text-decoration: none; }
 footer a:hover { color: var(--ink); }
-
-
 
 /* ---- Packing scene: five tools go into one parcel ---- */
 .stage-wrap { position: relative; margin: 0 auto; height: calc(470px * var(--s, 1)); }
@@ -391,8 +401,8 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/Parcel-128.png" alt="">Parcel</a>
     <nav>
-      <a href="#box" class="hide-sm">Features</a>
-      <a href="#look" class="hide-sm">Screens</a>
+      <a href="#hooks" class="hide-sm">Agents</a>
+      <a href="#track" class="hide-sm">Shipping</a>
       <a href="#phone" class="hide-sm">iPhone</a>
       <a href="https://github.com/parcelrs/parcel" class="gh" aria-label="Source on GitHub" title="Source on GitHub"><svg><use href="#i-github"/></svg></a>
       <a class="btn sm primary" href="#get">Download</a>
@@ -405,8 +415,8 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
    <div class="hero-grid">
     <div class="hero-copy">
     <div class="what">Free &amp; open source · 1.0 is out</div>
-    <h1>Your code, servers and deploys in one app.</h1>
-    <p class="lede">See what changed, upload it to your server or deploy it to the cloud, and let AI coding agents help, all in one window. No more jumping between five programs.</p>
+    <h1>Know which agent is waiting. Ship what it wrote.</h1>
+    <p class="lede">Run Claude Code, Codex and more side by side, answer the one that needs you, even from your phone, and send the result to your server or the cloud. One native app, no account.</p>
 
     <div class="cta">
       <a class="btn primary" href="#get">Get Parcel, it's free</a>
@@ -459,70 +469,24 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   </div>
 </header>
 
-<section id="track">
-  <div class="wrap split">
-    <div>
-      <div class="eyebrow">How it ships</div>
-      <h2>Track every change to production, like a parcel.</h2>
-      <p class="sub">Parcel walks your work from the first commit to the live site, one step at a time. You always see where it is and what comes next.</p>
-      <div class="notes">
-        <div><b>One button per step.</b> Push, open the pull request, fix the failing check, merge, deploy. Each step can go to you or to an AI agent.</div>
-        <div><b>Deploy wherever it lives.</b> Your own server over SFTP or FTP, or Cloudflare, Vercel, Netlify, Firebase, Fly, Render, Heroku, Railway, Supabase, Convex and Docker Compose.</div>
-      </div>
-    </div>
-    <div class="track glow">
-      <header><b>acme-store · checkout-apple-pay</b><span class="ok">● Delivered</span></header>
-      <ol>
-        <li class="done"><time><span class="roll">12:04</span></time><i class="dot"></i><div><b>Delivered</b><span>Deployed to Production</span><div class="who">Vercel · acme-store.com</div></div></li>
-        <li><time><span class="roll">12:01</span></time><i class="dot"></i><div><b>Out for delivery</b><span>Merged into main</span></div></li>
-        <li><time><span class="roll">11:52</span></time><i class="dot"></i><div><b>Cleared customs</b><span>All checks passed</span><div class="who">an agent fixed 1 failing test</div></div></li>
-        <li><time><span class="roll">11:40</span></time><i class="dot"></i><div><b>In transit</b><span>Pull request #128 opened</span></div></li>
-        <li><time><span class="roll">11:38</span></time><i class="dot"></i><div><b>Picked up</b><span>Commit “Checkout: Apple Pay button”</span><div class="who">7 files changed</div></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section id="box">
+<section id="hooks" class="hooks">
   <div class="wrap">
-    <div class="eyebrow">What's inside</div>
-    <h2>Everything a project needs, in the box.</h2>
-    <div class="manifest">
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Server connections</div><div class="d">SFTP, FTP and FTPS. Upload only what changed, edit files on the server, drag and drop.</div></div>
-      <div class="item"><div class="q"><span class="roll">11×</span></div><div class="n">Deploy targets</div><div class="d">Found in your project folders automatically, with their environments and commands.</div></div>
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Changes and history</div><div class="d">Every changed file side by side. Undo a single line, a file or a whole commit.</div></div>
-      <div class="item"><div class="q"><span class="roll">12×</span></div><div class="n">AI coding agents</div><div class="d">Claude Code, Codex, Gemini, Copilot, Cursor and more, in tabs. See who is working and who is waiting for you, and let one review another's work.</div></div>
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Project dashboard</div><div class="d">The apps in each folder and their dev servers: start, stop, see the port.</div></div>
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">iPhone app</div><div class="d">Answer and start agents from your phone, through a small relay you run yourself.</div></div>
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Account switcher</div><div class="d">Plan limits at a glance and one-click switching between your AI accounts.</div></div>
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Menu-bar server list</div><div class="d">Every dev server running on your computer, with its project, memory and a stop button.</div></div>
-      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Moving-in kit</div><div class="d">Brings your projects from VS Code, Cursor, JetBrains, Zed and others, and your connections from Transmit, FileZilla, Cyberduck or <code>~/.ssh/config</code>.</div></div>
-    </div>
-  </div>
-</section>
-
-
-<section id="look">
-  <div class="wrap">
-    <div class="eyebrow">Take a look</div>
-    <h2>The real app, not a mock-up.</h2>
-    <div class="seg" role="tablist" aria-label="Screens">
-      <i class="seg-pill" aria-hidden="true"></i>
-      <button role="tab" aria-selected="true">Deck</button>
-      <button role="tab" aria-selected="false">Agents</button>
-      <button role="tab" aria-selected="false">Goals</button>
-      <button role="tab" aria-selected="false">Deploy</button>
-      <button role="tab" aria-selected="false">History</button>
-      <button role="tab" aria-selected="false">Servers</button>
-    </div>
-    <p class="cap" id="look-cap">Every agent at a glance. The one waiting for you comes first; one click answers it.</p>
-    <div class="frames">
-      <img class="on" src="img/deck.webp" alt="The deck: every project with an agent, the one waiting for you first, and the changes to commit" width="2000" height="1265" loading="lazy" data-cap="Every agent at a glance. The one waiting for you comes first; one click answers it.">
-      <img src="img/agent.webp" alt="An agent at work in acme-store" width="2000" height="1265" loading="lazy" data-cap="Claude Code in a tab beside your files. Its spend in this project sits in the title bar.">
-      <img src="img/goals.webp" alt="Goals: each project's goal with its steps, commits, budget and the agent working on it" width="2000" height="1265" loading="lazy" data-cap="One goal per project: its steps, the commits that did them, the agent on the next one and what it cost.">
-      <img src="img/deploy.webp" alt="A Next.js app's page: the server it uploads to, deploy to preview or production, its scripts" width="2000" height="1265" loading="lazy" data-cap="Each app knows how it ships: upload over SFTP, deploy a preview or production, run its scripts.">
-      <img src="img/history.webp" alt="History: commits of main and two worktrees" width="2000" height="1265" loading="lazy" data-cap="History of every branch and worktree, beside the agents working in them.">
-      <img src="img/connections.webp" alt="Connections: FTPS and SFTP servers for every project and per project" width="2000" height="1265" loading="lazy" data-cap="Your servers for every project, and the ones a project brings in its .vscode/sftp.json.">
+    <div class="hook-grid">
+      <a class="hook" href="#phone">
+        <span class="hk-n">01</span>
+        <b>See who's waiting</b>
+        <span>Fifteen sessions open, and the one that needs your answer stands out. Reply from your desk or from your phone, through your own encrypted relay.</span>
+      </a>
+      <a class="hook" href="#second">
+        <span class="hk-n">02</span>
+        <b>A second opinion</b>
+        <span>Claude writes, Codex reviews, and they settle the fixes between themselves. You read the result, not the back-and-forth.</span>
+      </a>
+      <a class="hook" href="#accounts">
+        <span class="hk-n">03</span>
+        <b>Never stopped by a limit</b>
+        <span>Near the 5-hour or weekly limit, Parcel moves to the account with the most left. Running agents carry on.</span>
+      </a>
     </div>
   </div>
 </section>
@@ -623,6 +587,73 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   </div>
 </section>
 
+<section id="track">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Then ship it</div>
+      <h2>Track every change to production, like a parcel.</h2>
+      <p class="sub">Parcel walks your work from the first commit to the live site, one step at a time. You always see where it is and what comes next.</p>
+      <div class="notes">
+        <div><b>One button per step.</b> Push, open the pull request, fix the failing check, merge, deploy. Each step can go to you or to an AI agent.</div>
+        <div><b>Deploy wherever it lives.</b> Your own server over SFTP or FTP, or Cloudflare, Vercel, Netlify, Firebase, Fly, Render, Heroku, Railway, Supabase, Convex and Docker Compose.</div>
+      </div>
+    </div>
+    <div class="track glow">
+      <header><b>acme-store · checkout-apple-pay</b><span class="ok">● Delivered</span></header>
+      <ol>
+        <li class="done"><time><span class="roll">12:04</span></time><i class="dot"></i><div><b>Delivered</b><span>Deployed to Production</span><div class="who">Vercel · acme-store.com</div></div></li>
+        <li><time><span class="roll">12:01</span></time><i class="dot"></i><div><b>Out for delivery</b><span>Merged into main</span></div></li>
+        <li><time><span class="roll">11:52</span></time><i class="dot"></i><div><b>Cleared customs</b><span>All checks passed</span><div class="who">an agent fixed 1 failing test</div></div></li>
+        <li><time><span class="roll">11:40</span></time><i class="dot"></i><div><b>In transit</b><span>Pull request #128 opened</span></div></li>
+        <li><time><span class="roll">11:38</span></time><i class="dot"></i><div><b>Picked up</b><span>Commit “Checkout: Apple Pay button”</span><div class="who">7 files changed</div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="box">
+  <div class="wrap">
+    <div class="eyebrow">What's inside</div>
+    <h2>Everything a project needs, in the box.</h2>
+    <div class="manifest">
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Server connections</div><div class="d">SFTP, FTP and FTPS. Upload only what changed, edit files on the server, drag and drop.</div></div>
+      <div class="item"><div class="q"><span class="roll">11×</span></div><div class="n">Deploy targets</div><div class="d">Found in your project folders automatically, with their environments and commands.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Changes and history</div><div class="d">Every changed file side by side. Undo a single line, a file or a whole commit.</div></div>
+      <div class="item"><div class="q"><span class="roll">12×</span></div><div class="n">AI coding agents</div><div class="d">Claude Code, Codex, Gemini, Copilot, Cursor and more, in tabs. See who is working and who is waiting for you, and let one review another's work.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Project dashboard</div><div class="d">The apps in each folder and their dev servers: start, stop, see the port.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">iPhone app</div><div class="d">Answer and start agents from your phone, through a small relay you run yourself.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Account switcher</div><div class="d">Plan limits at a glance and one-click switching between your AI accounts.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Menu-bar server list</div><div class="d">Every dev server running on your computer, with its project, memory and a stop button.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Moving-in kit</div><div class="d">Brings your projects from VS Code, Cursor, JetBrains, Zed and others, and your connections from Transmit, FileZilla, Cyberduck or <code>~/.ssh/config</code>.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="look">
+  <div class="wrap">
+    <div class="eyebrow">Take a look</div>
+    <h2>The real app, not a mock-up.</h2>
+    <div class="seg" role="tablist" aria-label="Screens">
+      <i class="seg-pill" aria-hidden="true"></i>
+      <button role="tab" aria-selected="true">Deck</button>
+      <button role="tab" aria-selected="false">Agents</button>
+      <button role="tab" aria-selected="false">Goals</button>
+      <button role="tab" aria-selected="false">Deploy</button>
+      <button role="tab" aria-selected="false">History</button>
+      <button role="tab" aria-selected="false">Servers</button>
+    </div>
+    <p class="cap" id="look-cap">Every agent at a glance. The one waiting for you comes first; one click answers it.</p>
+    <div class="frames">
+      <img class="on" src="img/deck.webp" alt="The deck: every project with an agent, the one waiting for you first, and the changes to commit" width="2000" height="1265" loading="lazy" data-cap="Every agent at a glance. The one waiting for you comes first; one click answers it.">
+      <img src="img/agent.webp" alt="An agent at work in acme-store" width="2000" height="1265" loading="lazy" data-cap="Claude Code in a tab beside your files. Its spend in this project sits in the title bar.">
+      <img src="img/goals.webp" alt="Goals: each project's goal with its steps, commits, budget and the agent working on it" width="2000" height="1265" loading="lazy" data-cap="One goal per project: its steps, the commits that did them, the agent on the next one and what it cost.">
+      <img src="img/deploy.webp" alt="A Next.js app's page: the server it uploads to, deploy to preview or production, its scripts" width="2000" height="1265" loading="lazy" data-cap="Each app knows how it ships: upload over SFTP, deploy a preview or production, run its scripts.">
+      <img src="img/history.webp" alt="History: commits of main and two worktrees" width="2000" height="1265" loading="lazy" data-cap="History of every branch and worktree, beside the agents working in them.">
+      <img src="img/connections.webp" alt="Connections: FTPS and SFTP servers for every project and per project" width="2000" height="1265" loading="lazy" data-cap="Your servers for every project, and the ones a project brings in its .vscode/sftp.json.">
+    </div>
+  </div>
+</section>
+
 <section id="tray" class="spot">
   <div class="wrap split">
     <div>
@@ -696,7 +727,8 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
     <p class="first-open" data-for="mac"><b>The first time you open it</b>, macOS stops it, because the app isn't notarized yet. Open System Settings › Privacy &amp; Security, scroll down and press <b>Open Anyway</b>. After that it opens like any other app.</p>
     <p class="first-open" data-for="win" hidden><b>To open it</b>, unzip it and run <b>Parcel.exe</b>. Windows may say it protected your PC, because the app isn't signed yet: press <b>More info</b>, then <b>Run anyway</b>.</p>
     <p class="first-open" data-for="linux" hidden><b>To open it</b>, unpack it and run <code>./parcel</code>. The tray icon uses the GTK 3 and AppIndicator libraries (<code>libgtk-3-0</code>, <code>libayatana-appindicator3-1</code> on Ubuntu).</p>
-    <h3 class="from-src">Or build it from source</h3>
+    <details class="src">
+      <summary>Build it from source instead</summary>
     <p class="sub sm">To build it yourself, it takes three commands and <a href="https://rustup.rs">Rust</a>.</p>
     <div class="tabs" role="tablist" id="os-tabs">
       <button role="tab" aria-selected="true" data-os="mac">macOS</button>
@@ -725,6 +757,7 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
 <span class="p">&gt; </span>cargo run --release</pre></div>
     </div>
     <p class="note">Made and tested on macOS. The Windows and Linux builds are new; reports are very welcome. On Linux the GTK 3 and AppIndicator libraries are for the tray icon.</p>
+    </details>
   </div>
 </div>
 
@@ -758,8 +791,6 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
     svg.setAttribute('viewBox', `0 0 ${x} 44`);
     svg.innerHTML = bars;
   }
-
-
 
   // The packing stage is drawn at 900 px and scaled down to fit.
   const sw = document.getElementById('stage-wrap'), st = document.getElementById('stage');
@@ -819,7 +850,6 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
       r.querySelectorAll(sel).forEach((el, i) => { el.classList.add('fx'); el.style.setProperty('--i', i); });
       io.observe(r);
     });
-
 
     // Big pictures rise in as they come into view.
     const riser = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); riser.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
