@@ -50,6 +50,8 @@ code { font: .88em var(--mono); background: var(--bg-2); padding: 1px 5px; borde
 .top nav { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 15px; }
 .top nav a { color: var(--ink-2); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
+.top nav .gh { display: inline-flex; padding: 4px; }
+.top nav .gh svg { width: 20px; height: 20px; }
 @media (max-width: 680px) { .top nav .hide-sm { display: none; } }
 
 /* Buttons */
@@ -191,6 +193,10 @@ details.talks td:first-child { color: var(--ink); font-weight: 600; width: 40%; 
 .get .dl-meta { font: 13px/1.4 var(--mono); color: rgba(255,255,255,.8); }
 .get .first-open { margin-top: 18px; max-width: 640px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.85); }
 .get .first-open b { color: #fff; }
+.get .first-open code { font: 13.5px/1 var(--mono); color: #fff; }
+.get .dl-other { margin-top: 12px; font-size: 14.5px; color: rgba(255,255,255,.8); }
+.get .dl-other a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
+.get .dl-other a:hover { text-decoration-color: #fff; }
 .get .from-src { margin: 56px 0 0; font-size: 20px; letter-spacing: -.01em; }
 .get .sub.sm { font-size: 16px; margin-top: 6px; }
 
@@ -385,13 +391,10 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/Parcel-128.png" alt="">Parcel</a>
     <nav>
-      <a href="#track" class="hide-sm">How it ships</a>
-      <a href="#box" class="hide-sm">What's inside</a>
+      <a href="#box" class="hide-sm">Features</a>
       <a href="#look" class="hide-sm">Screens</a>
-      <a href="#second" class="hide-sm">Second opinion</a>
       <a href="#phone" class="hide-sm">iPhone</a>
-      <a href="#care" class="hide-sm">Privacy</a>
-      <a href="https://github.com/parcelrs/parcel">GitHub</a>
+      <a href="https://github.com/parcelrs/parcel" class="gh" aria-label="Source on GitHub" title="Source on GitHub"><svg><use href="#i-github"/></svg></a>
       <a class="btn sm primary" href="#get">Download</a>
     </nav>
   </div>
@@ -401,7 +404,7 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   <div class="wrap">
    <div class="hero-grid">
     <div class="hero-copy">
-    <div class="what">Free &amp; open source · Now in beta</div>
+    <div class="what">Free &amp; open source · 1.0 is out</div>
     <h1>Your code, servers and deploys in one app.</h1>
     <p class="lede">See what changed, upload it to your server or deploy it to the cloud, and let AI coding agents help, all in one window. No more jumping between five programs.</p>
 
@@ -409,7 +412,7 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
       <a class="btn primary" href="#get">Get Parcel, it's free</a>
       <a class="btn" href="https://github.com/parcelrs/parcel"><svg><use href="#i-github"/></svg>View source</a>
     </div>
-    <p class="fine">Beta for Apple silicon Macs · Open source (MIT) · No account · No tracking</p>
+    <p class="fine">For Mac, Windows and Linux · Open source (MIT) · No account · No tracking</p>
     </div>
     <div class="hero-art">
     <div class="stage-wrap" id="stage-wrap" aria-label="FTP client, Git app, Terminal, Deploy and AI agents, packed into one Parcel">
@@ -679,14 +682,22 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
 <div class="get" id="get">
   <div class="wrap">
     <h2>Get Parcel.</h2>
-    <p class="sub">Free and open source. The first beta is out for Macs with Apple silicon.</p>
+    <p class="sub">Free and open source. Parcel 1.0 is out for Mac, Windows and Linux.</p>
     <div class="dl">
-      <a class="btn white" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-aarch64-apple-darwin.zip"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download for Mac</a>
-      <span class="dl-meta">1.0 beta 1 · Apple silicon · <a href="https://github.com/parcelrs/parcel/releases/latest">Release notes</a></span>
+      <a class="btn white" id="dl-main" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-aarch64-apple-darwin.zip"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span id="dl-label">Download for Mac</span></a>
+      <span class="dl-meta">1.0 · <span id="dl-what">Apple silicon</span> · <a href="https://github.com/parcelrs/parcel/releases/latest">Release notes</a></span>
     </div>
-    <p class="first-open"><b>The first time you open it</b>, macOS stops it, because the app isn't notarized yet. Open System Settings › Privacy &amp; Security, scroll down and press <b>Open Anyway</b>. After that it opens like any other app.</p>
+    <p class="dl-other">Also for
+      <a data-dl="mac" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-aarch64-apple-darwin.zip">Mac with Apple silicon</a><span> · </span>
+      <a data-dl="intel" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-x86_64-apple-darwin.zip">Mac with Intel</a><span> · </span>
+      <a data-dl="win" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-x86_64-pc-windows-msvc.zip">Windows</a><span> · </span>
+      <a data-dl="linux" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-x86_64-unknown-linux-gnu.tar.gz">Linux</a>
+    </p>
+    <p class="first-open" data-for="mac"><b>The first time you open it</b>, macOS stops it, because the app isn't notarized yet. Open System Settings › Privacy &amp; Security, scroll down and press <b>Open Anyway</b>. After that it opens like any other app.</p>
+    <p class="first-open" data-for="win" hidden><b>To open it</b>, unzip it and run <b>Parcel.exe</b>. Windows may say it protected your PC, because the app isn't signed yet: press <b>More info</b>, then <b>Run anyway</b>.</p>
+    <p class="first-open" data-for="linux" hidden><b>To open it</b>, unpack it and run <code>./parcel</code>. The tray icon uses the GTK 3 and AppIndicator libraries (<code>libgtk-3-0</code>, <code>libayatana-appindicator3-1</code> on Ubuntu).</p>
     <h3 class="from-src">Or build it from source</h3>
-    <p class="sub sm">For Intel Macs, Linux and Windows. It takes three commands and <a href="https://rustup.rs">Rust</a>.</p>
+    <p class="sub sm">To build it yourself, it takes three commands and <a href="https://rustup.rs">Rust</a>.</p>
     <div class="tabs" role="tablist" id="os-tabs">
       <button role="tab" aria-selected="true" data-os="mac">macOS</button>
       <button role="tab" aria-selected="false" data-os="linux">Linux</button>
@@ -713,7 +724,7 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
 <span class="p">&gt; </span>cd parcel
 <span class="p">&gt; </span>cargo run --release</pre></div>
     </div>
-    <p class="note">Made and tested on macOS. Windows and Linux are checked by CI only for now; reports are very welcome. On Linux the GTK 3 and AppIndicator libraries are for the tray icon.</p>
+    <p class="note">Made and tested on macOS. The Windows and Linux builds are new; reports are very welcome. On Linux the GTK 3 and AppIndicator libraries are for the tray icon.</p>
   </div>
 </div>
 
@@ -972,7 +983,28 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   };
   btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.os)));
   const ua = navigator.userAgent;
-  pick(/Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac');
+  const os = /Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
+  pick(os);
+
+  // Download: the main button offers the visitor's system, the line under it the others.
+  // A browser can't tell an Intel Mac from an Apple silicon one, so Macs get Apple silicon and the Intel link stays.
+  const dl = {
+    mac: ['Download for Mac', 'Apple silicon'],
+    intel: ['Download for Mac', 'Intel'],
+    win: ['Download for Windows', '64-bit'],
+    linux: ['Download for Linux', 'x86-64, .tar.gz'],
+  };
+  const main = document.getElementById('dl-main');
+  const link = document.querySelector(`.dl-other a[data-dl="${os}"]`);
+  if (main && link) {
+    main.href = link.href;
+    document.getElementById('dl-label').textContent = dl[os][0];
+    document.getElementById('dl-what').textContent = dl[os][1];
+    link.hidden = true;
+    const sep = link.nextElementSibling || link.previousElementSibling;
+    if (sep && sep.tagName === 'SPAN') sep.hidden = true;
+    document.querySelectorAll('.first-open').forEach(p => p.hidden = p.dataset.for !== os);
+  }
 
   // Copy the commands without prompts and comments.
   document.querySelectorAll('.term .copy').forEach(btn => btn.addEventListener('click', async () => {
