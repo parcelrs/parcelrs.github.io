@@ -3,7 +3,7 @@
 
   python3 tools/i18n_menu.py
 
-Languages are listed by how many people speak them. Run it after adding or translating a page.
+Languages are listed alphabetically by their own names, Latin scripts first. Run it after adding or translating a page.
 """
 import re
 from pathlib import Path
@@ -11,14 +11,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # (folder, hreflang, name, badge, footer link to the blog post)
 LANGS = [
+    ("de", "de", "Deutsch", "DE", "Warum ich es gebaut habe"),
     ("", "en", "English", "EN", "Why I built it"),
-    ("zh-cn", "zh-CN", "简体中文", "中文", "我为什么做它"),
     ("es", "es", "Español", "ES", "Por qué lo hice"),
     ("fr", "fr", "Français", "FR", "Pourquoi je l’ai fait"),
     ("pt-br", "pt-BR", "Português", "PT", "Por que eu fiz"),
-    ("de", "de", "Deutsch", "DE", "Warum ich es gebaut habe"),
-    ("ja", "ja", "日本語", "日本語", "作った理由"),
     ("tr", "tr", "Türkçe", "TR", "Neden yaptım"),
+    ("ja", "ja", "日本語", "日本語", "作った理由"),
+    ("zh-cn", "zh-CN", "简体中文", "中文", "我为什么做它"),
 ]
 BLOG = {"tr": "https://yasinkuyu.net/parcel-kod-sunucu-deploy-yapay-zeka-ajanlari/"}
 BLOG_EN = "https://yasinkuyu.net/en/parcel-code-servers-deploys-ai-agents/"
