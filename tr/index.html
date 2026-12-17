@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel: kodlama ajanların için masaüstü uygulaması, prompt'tan production'a</title>
+<meta name="description" content="Parcel, Claude Code ve Codex ajanlarından hangisinin seni beklediğini gösterir, bir ajanın işini diğerine inceletir, limite yaklaşınca hesap değiştirir ve sonucu sunucuna ya da buluta gönderir. Ücretsiz, açık kaynak, native.">
+<meta property="og:title" content="Parcel: kodlama ajanların için masaüstü uygulaması, prompt'tan production'a">
+<meta property="og:description" content="Hangi ajanın beklediğini gör, işini başka bir ajana kontrol ettir ve yayına al. Ücretsiz, açık kaynak, native Rust.">
+<meta property="og:image" content="https://parcelrs.github.io/assets/banner.png">
+<meta property="og:image:width" content="2560">
+<meta property="og:image:height" content="1280">
+<meta property="og:image:alt" content="Parcel: Kodla, Derle, Yayınla, Yönet.">
+<meta property="og:url" content="https://parcelrs.github.io/tr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://parcelrs.github.io/assets/banner.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="https://parcelrs.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://parcelrs.github.io/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://parcelrs.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://parcelrs.github.io/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://parcelrs.github.io/pt-br/">
+<link rel="alternate" hreflang="de" href="https://parcelrs.github.io/de/">
+<link rel="alternate" hreflang="ja" href="https://parcelrs.github.io/ja/">
+<link rel="alternate" hreflang="tr" href="https://parcelrs.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://parcelrs.github.io/">
+<link rel="canonical" href="https://parcelrs.github.io/tr/">
+<link rel="icon" type="image/png" href="../assets/Parcel-128.png">
+<link rel="apple-touch-icon" href="../assets/Parcel-128.png">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-2: #f4f4f1;
+  --ink: #111111;
+  --ink-2: #4b4b4b;
+  --ink-3: #8a8a85;
+  --rule: #e3e3de;
+  --blue: #d97757;
+  --blue-ink: #b85a3a;
+  --blue-2: #fbece5;
+  --orange: #ff5a1f;
+  --green: #12a150;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 var(--sans); }
+a { color: var(--blue-ink); text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+code { font: .88em var(--mono); background: var(--bg-2); padding: 1px 5px; border-radius: 4px; }
+
+/* Top bar */
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 750; font-size: 18px; }
+.brand img { width: 30px; height: 30px; }
+.top nav { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 15px; }
+.top nav a { color: var(--ink-2); text-decoration: none; }
+.top nav a:hover { color: var(--ink); }
+.top nav .gh { display: inline-flex; padding: 4px; }
+.top .lang { position: relative; }
+.top .lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); font: 600 13px/1 var(--mono); padding: 6px 8px; border-radius: 8px; user-select: none; }
+.top .lang summary::-webkit-details-marker { display: none; }
+.top .lang summary:hover, .top .lang[open] summary { color: var(--ink); background: rgba(17,17,17,.06); }
+.top .lang summary svg { width: 17px; height: 17px; }
+.top .lang-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 196px; padding: 5px; background: rgba(255,255,255,.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 12px; box-shadow: 0 16px 40px -8px rgba(0,0,0,.18), 0 0 0 1px rgba(17,17,17,.07); display: grid; gap: 1px; z-index: 20; transform-origin: top right; }
+.motion .top .lang[open] .lang-menu { animation: lang-in .16s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes lang-in { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+.top .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 7px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.2; }
+.top .lang-menu a small { margin-left: auto; font: 600 10.5px/1 var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+.top .lang-menu a svg { width: 14px; height: 14px; color: var(--blue-ink); flex: none; }
+.top .lang-menu a:not([aria-current]) svg { visibility: hidden; }
+.top .lang-menu a:hover { background: rgba(17,17,17,.055); }
+.top .lang-menu a[aria-current] { font-weight: 600; }
+.top nav .gh svg { width: 20px; height: 20px; }
+@media (max-width: 680px) { .top nav .hide-sm { display: none; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 999px; font: 650 16px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1.5px solid var(--ink); color: var(--ink); background: var(--bg); }
+.btn:hover { background: var(--bg-2); }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2b2b2b; }
+.btn svg { width: 18px; height: 18px; }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.sm svg { width: 16px; height: 16px; }
+
+/* Real screenshots */
+#look .seg { position: relative; display: inline-flex; gap: 2px; padding: 3px; margin-top: 26px; background: var(--bg-2); border-radius: 999px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+#look .seg button { position: relative; z-index: 1; border: 0; background: none; font: 600 14.5px/1 var(--sans); color: var(--ink-2); padding: 10px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: color .2s; }
+#look .seg button[aria-selected="true"] { color: var(--ink); }
+@media (max-width: 520px) { #look .seg button { padding: 9px 8px; font-size: 13px; } }
+#look .seg-pill { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 0 1px rgba(17,17,17,.05); transition: transform .38s cubic-bezier(.34,1.56,.64,1), width .38s cubic-bezier(.34,1.56,.64,1); }
+#look .cap { color: var(--ink-2); font-size: 17px; margin: 16px 0 0; min-height: 1.6em; }
+#look .frames { position: relative; margin-top: 26px; aspect-ratio: 2000 / 1265; }
+#look .frames img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 11px; box-shadow: 0 30px 80px -30px rgba(17,17,17,.35), 0 0 0 1px rgba(17,17,17,.08); opacity: 0; transform: scale(.985); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+#look .frames img.on { opacity: 1; transform: none; }
+.pops { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding-bottom: 60px; }
+.pops img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 24px 60px -24px rgba(17,17,17,.4), 0 0 0 1px rgba(17,17,17,.08); }
+.pops .pop-spend { transform: translateY(30px) rotate(-2deg); }
+.pops .pop-limits { position: relative; z-index: 1; margin-left: -22%; width: 122%; }
+.pops .pop-toast { position: absolute; z-index: 2; left: 50%; bottom: 0; width: min(92%, 440px); border-radius: 999px; translate: -50% 0; }
+.motion .pops .pop-toast { opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .5s cubic-bezier(.3,1.4,.5,1); }
+.motion .pops.toasted .pop-toast { opacity: 1; transform: none; }
+.tray-shot img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px -24px rgba(17,17,17,.4), 0 0 0 1px rgba(17,17,17,.08); }
+@media (max-width: 560px) { .pops { grid-template-columns: 1fr; } .pops .pop-spend { display: none; } .pops .pop-limits { margin: 0; width: 100%; } }
+
+/* Hero */
+.hero { padding: 40px 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: center; min-height: calc(100vh - 64px - 40px); min-height: calc(100svh - 104px); }
+.hero-copy { text-align: left; }
+.hero-copy h1 { margin: 0; max-width: 12ch; font-size: clamp(44px, 5.6vw, 80px); line-height: .98; }
+.hero-copy .lede { margin: 22px 0 0; max-width: 34em; }
+.hero-copy .cta { justify-content: flex-start; }
+.hero-art { min-width: 0; }
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns: 1fr; min-height: 0; gap: 10px; }
+  .hero-copy { text-align: center; }
+  .hero-copy h1, .hero-copy .lede { margin-inline: auto; }
+  .hero-copy .cta { justify-content: center; }
+}
+.what { display: inline-block; font: 600 13px/1 var(--mono); letter-spacing: .04em; color: var(--blue-ink); background: var(--blue-2); padding: 7px 12px; border-radius: 999px; margin-bottom: 22px; }
+h1 { font: 800 clamp(38px, 5.6vw, 70px)/1.04 var(--sans); letter-spacing: -.035em; margin: 0 auto; max-width: 17ch; text-wrap: balance; }
+html:lang(ja) h1, html:lang(zh-CN) h1 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.18; letter-spacing: 0; }
+html:lang(ja) h2, html:lang(zh-CN) h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; letter-spacing: 0; }
+.lede { text-wrap: balance; font-size: clamp(18px, 2.1vw, 21px); color: var(--ink-2); max-width: 720px; margin: 22px auto 0; }
+
+/* The equation */
+.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+.fine { font-size: 14px; color: var(--ink-3); margin-top: 14px; }
+
+/* Screenshot with a shipping label stuck on it */
+.shot { position: relative; margin: 56px auto 0; }
+.shot img.app { border-radius: 11px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 80px -30px rgba(17,17,17,.35), 0 0 0 1px rgba(17,17,17,.08); }
+.label { position: absolute; right: -14px; bottom: -34px; width: 280px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; transform: rotate(-4deg); box-shadow: 0 14px 30px -14px rgba(0,0,0,.45); font-family: var(--mono); text-align: left; }
+.label::before { content: ""; position: absolute; top: -14px; left: 50%; width: 92px; height: 26px; margin-left: -46px; background: rgba(255,214,120,.75); transform: rotate(3deg); }
+.label .row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--ink); }
+.label .row > div { padding: 7px 10px; font-size: 11px; line-height: 1.35; }
+.label .row > div + div { border-left: 2px solid var(--ink); }
+.label .k { display: block; font-size: 9px; color: var(--ink-3); letter-spacing: .08em; }
+.label .svc { background: var(--ink); color: #fff; font: 800 22px/1 var(--sans); letter-spacing: -.02em; display: grid; place-items: center; }
+.label .bars { padding: 10px 10px 6px; }
+.label .bars svg { width: 100%; height: 44px; display: block; }
+.label .bars span { display: block; text-align: center; font-size: 10px; letter-spacing: .2em; margin-top: 4px; }
+@media (max-width: 900px) { .label { display: none; } }
+
+/* Sections */
+section { padding-top: 120px; }
+.eyebrow { font: 600 13px/1 var(--mono); color: var(--orange); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+h2 { font: 800 clamp(32px, 4.2vw, 48px)/1.06 var(--sans); letter-spacing: -.03em; margin: 0 0 16px; max-width: 20ch; text-wrap: balance; }
+.sub { color: var(--ink-2); font-size: 19px; max-width: 640px; margin: 0; }
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 36px; } }
+
+/* Tracking */
+.track { border: 1.5px solid var(--rule); border-radius: 18px; overflow: hidden; }
+.track header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 22px; background: var(--bg-2); border-bottom: 1.5px solid var(--rule); font-size: 14px; }
+.track header b { font-family: var(--mono); font-size: 13px; }
+.track header .ok { color: var(--green); font-weight: 650; }
+.track ol { list-style: none; margin: 0; padding: 10px 22px 14px; }
+.track li { display: grid; grid-template-columns: 54px 22px 1fr; gap: 12px; padding: 12px 0; position: relative; }
+.track li time { font: 13px/1.5 var(--mono); color: var(--ink-3); padding-top: 2px; }
+.track li .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink-3); background: #fff; margin: 6px auto 0; position: relative; z-index: 1; }
+.track li::before { content: ""; position: absolute; left: 76px; top: 26px; bottom: -12px; width: 2px; background: var(--rule); }
+.track li:last-child::before { display: none; }
+.track li b { display: block; font-weight: 650; }
+.track li span { color: var(--ink-2); font-size: 15px; }
+.track li .who { font: 12px var(--mono); color: var(--ink-3); }
+.track li.done .dot { border-color: var(--green); background: var(--green); }
+.track li.done b { color: var(--green); }
+.notes { margin-top: 28px; display: grid; gap: 14px; color: var(--ink-2); font-size: 16px; }
+.notes b { color: var(--ink); }
+
+/* Packing list */
+.manifest { margin-top: 44px; border-top: 2px solid var(--ink); }
+.manifest .item { display: grid; grid-template-columns: 70px 1fr 1.3fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.manifest .q { font: 700 22px/1 var(--mono); color: var(--blue); }
+.manifest .n { font-weight: 650; font-size: 18px; }
+.manifest .d { color: var(--ink-2); font-size: 15.5px; }
+@media (max-width: 700px) { .manifest .item { grid-template-columns: 52px 1fr; } .manifest .d { grid-column: 2; } }
+
+/* Handle with care */
+.care { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 44px; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.care > div { padding: 22px 18px; border-left: 2px solid var(--ink); display: grid; gap: 12px; align-content: start; }
+.care > div:first-child { border-left: 0; }
+.care svg { width: 40px; height: 40px; }
+.care b { font-size: 16px; }
+.care span { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+@media (max-width: 900px) { .care { grid-template-columns: 1fr 1fr; } .care > div { border-left: 0; border-top: 2px solid var(--ink); } .care > div:nth-child(-n+2) { border-top: 0; } .care > div:nth-child(even) { border-left: 2px solid var(--ink); } }
+details.talks { margin-top: 22px; }
+details.talks summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details.talks summary::marker { color: var(--ink-3); }
+details.talks table { margin-top: 14px; border-collapse: collapse; width: 100%; font-size: 15px; }
+details.talks td { padding: 10px 0; border-bottom: 1px solid var(--rule); color: var(--ink-2); vertical-align: top; }
+details.talks td:first-child { color: var(--ink); font-weight: 600; width: 40%; padding-right: 20px; }
+
+/* Install */
+.get { margin-top: 120px; background: var(--blue); color: #fff; padding: 80px 0; }
+.get h2 { color: #fff; }
+.get .sub { color: rgba(255,255,255,.82); }
+.get a { color: #fff; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; background: rgba(255,255,255,.14); border-radius: 999px; margin: 32px 0 14px; }
+.tabs button { border: 0; background: none; color: rgba(255,255,255,.85); font: 600 14px/1 var(--sans); padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--blue-ink); }
+.term { position: relative; background: #1f1a17; border-radius: 14px; }
+.term pre { margin: 0; padding: 24px; font: 14.5px/1.8 var(--mono); color: #f3ece7; overflow-x: auto; }
+.term .p { color: #e89a7c; user-select: none; }
+.term .c { color: #8f857e; }
+.term .copy { position: absolute; top: 12px; right: 12px; border: 0; background: rgba(255,255,255,.12); color: #fff; font: 600 13px/1 var(--sans); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.term .copy:hover { background: rgba(255,255,255,.22); }
+.panel[hidden] { display: none; }
+.get .note { color: rgba(255,255,255,.75); font-size: 14px; margin-top: 16px; }
+.get .dl { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 30px; }
+.btn.white { background: #fff; color: var(--blue-ink); border-color: #fff; }
+.btn.white:hover { background: rgba(255,255,255,.88); }
+.get .dl-meta { font: 13px/1.4 var(--mono); color: rgba(255,255,255,.8); }
+.get .first-open { margin-top: 18px; max-width: 640px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.85); }
+.get .first-open b { color: #fff; }
+.get .first-open code { font: 13.5px/1 var(--mono); color: #fff; }
+.hooks { padding-top: 40px; scroll-margin-top: 80px; }
+.hero .shot { margin-top: 56px; }
+.hook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 860px) { .hook-grid { grid-template-columns: 1fr; } }
+.hook { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 18px; background: var(--bg-2); color: var(--ink-2); text-decoration: none; font-size: 16px; line-height: 1.5; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, background .25s ease; }
+.hook b { color: var(--ink); font: 700 20px/1.25 var(--sans); letter-spacing: -.01em; }
+.hook:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.08), 0 0 0 1px var(--rule); }
+.hook .hk-n { font: 600 12px/1 var(--mono); color: var(--orange); letter-spacing: .06em; }
+.get details.src { margin-top: 40px; }
+.get details.src summary { cursor: pointer; font-weight: 600; color: #fff; list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.get details.src summary::-webkit-details-marker { display: none; }
+.get details.src summary::before { content: "›"; display: inline-block; transition: transform .2s ease; font-size: 20px; line-height: 1; }
+.get details.src[open] summary::before { transform: rotate(90deg); }
+.get .dl-other { margin-top: 12px; font-size: 14.5px; color: rgba(255,255,255,.8); }
+.get .dl-other a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
+.get .dl-other a:hover { text-decoration-color: #fff; }
+.get .from-src { margin: 56px 0 0; font-size: 20px; letter-spacing: -.01em; }
+.get .sub.sm { font-size: 16px; margin-top: 6px; }
+
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; justify-content: space-between; padding: 30px 0 40px; font-size: 14px; color: var(--ink-3); }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+footer a { color: var(--ink-2); text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+/* ---- Packing scene: five tools go into one parcel ---- */
+.stage-wrap { position: relative; margin: 0 auto; height: calc(470px * var(--s, 1)); }
+.stage { position: absolute; left: 50%; top: 0; width: 900px; height: 470px; transform-origin: 50% 0; transform: translateX(-50%) scale(var(--s, 1)); perspective: 1500px; perspective-origin: 450px 150px; }
+.card { position: absolute; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 10px; border: 1.5px solid var(--rule); border-radius: 16px; background: #fff; text-align: center; }
+.card svg { width: 26px; height: 26px; color: var(--ink-2); }
+.card b { font-size: 15px; font-weight: 650; }
+.card small { font-size: 12.5px; color: var(--ink-3); line-height: 1.3; }
+.card.flying { position: absolute; z-index: 60; pointer-events: none; box-shadow: 0 16px 30px -16px rgba(0,0,0,.35); }
+.lift, .bump { position: absolute; inset: 0; transform-style: preserve-3d; }
+.lift { transition: transform .32s cubic-bezier(.45,0,.3,1); }
+.scene { position: absolute; left: 450px; top: 330px; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-32deg) scale3d(1.32, 1.32, 1.32); }
+.scene > div { position: absolute; left: 0; top: 0; }
+.face, .flap { border: 1.5px solid rgba(90,55,20,.32); }
+.f-front { width: 240px; height: 150px; margin: -75px 0 0 -120px; transform: translateZ(85px); background: linear-gradient(180deg, #dcaa6c, #cf9a5b); }
+.f-back { width: 240px; height: 150px; margin: -75px 0 0 -120px; transform: rotateY(180deg) translateZ(85px); background: #b47f43; }
+.f-left, .f-right { width: 170px; height: 150px; margin: -75px 0 0 -85px; background: linear-gradient(180deg, #c48c4f, #b98244); }
+.f-left { transform: rotateY(-90deg) translateZ(120px); }
+.f-right { transform: rotateY(90deg) translateZ(120px); }
+.f-bottom { width: 240px; height: 170px; margin: -85px 0 0 -120px; transform: rotateX(-90deg) translateZ(75px); background: #9f6d37; }
+.floor { width: 460px; height: 380px; margin: -190px 0 0 -230px; transform: translateY(77px) rotateX(90deg); background: radial-gradient(closest-side, rgba(17,17,17,.2), rgba(17,17,17,.07) 55%, transparent); }
+.flap { background: linear-gradient(180deg, #e6b979, #dcaa6c); transition: transform .29s cubic-bezier(.45,0,.22,1); }
+.fl-l, .fl-r { width: 170px; height: 120px; margin: -60px 0 0 -85px; }
+.fl-l { --a: 90deg; transform: translate3d(-120px,-75px,0) rotateZ(var(--a)) rotateY(90deg) translateY(-60px); }
+.fl-r { --a: -90deg; transform: translate3d(120px,-75px,0) rotateZ(var(--a)) rotateY(90deg) translateY(-60px); }
+.fl-f, .fl-b { width: 240px; height: 85px; margin: -42.5px 0 0 -120px; }
+.fl-f { --a: 90deg; transform: translate3d(0,-76.5px,85px) rotateX(var(--a)) translateY(-42.5px); }
+.fl-b { --a: -90deg; transform: translate3d(0,-76.5px,-85px) rotateX(var(--a)) translateY(-42.5px); }
+.tape { width: 254px; height: 42px; margin: -21px 0 0 -127px; --t: 1; transform-origin: 0 50%; transform: translate3d(0,-78.5px,0) rotateX(90deg) scaleX(var(--t)); background: linear-gradient(90deg, rgba(246,214,140,.95), rgba(240,203,120,.95)); transition: transform .21s cubic-bezier(.6,0,.3,1); box-shadow: inset 0 0 0 1px rgba(120,80,20,.15); }
+.f-left .tp, .f-right .tp { position: absolute; left: 50%; top: 0; width: 42px; height: 38px; margin-left: -21px; transform-origin: 50% 0; --t: 1; transform: scaleY(var(--t)); background: rgba(243,208,132,.95); transition: transform .09s ease .2s; }
+.lbl { position: absolute; left: 50%; top: 50%; width: 136px; margin: -40px 0 0 -68px; background: #fff; border: 1.5px solid var(--ink); border-radius: 5px; padding: 7px 8px 6px; transform: rotate(-3deg); font: 600 8.5px/1.2 var(--mono); color: var(--ink); transition: opacity .2s ease, transform .4s cubic-bezier(.3,1.5,.5,1); }
+.lbl .r { display: flex; align-items: center; gap: 5px; }
+.lbl img { width: 14px; height: 14px; }
+.lbl b { font: 800 12px/1 var(--sans); letter-spacing: -.01em; }
+.lbl i { margin-left: auto; font-style: normal; background: var(--ink); color: #fff; padding: 3px 5px; border-radius: 3px; font-size: 8px; }
+.lbl .bc { height: 20px; margin: 6px 0 3px; background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 10px, transparent 10px 11px); }
+.lbl span { display: block; text-align: center; letter-spacing: .18em; }
+.pk { width: 150px; height: 46px; margin: -23px 0 0 -75px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #fff; border: 1.5px solid var(--rule); border-radius: 10px; font: 600 14px/1 var(--sans); opacity: 0; }
+.pk svg { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
+.packed { text-align: center; margin: 6px 0 0; font-size: 15px; color: var(--ink-2); }
+.packed button { margin-left: 8px; border: 0; background: none; color: var(--blue-ink); font: inherit; cursor: pointer; padding: 0; }
+.packed button:hover { text-decoration: underline; }
+/* Motion: the parcel starts open and empty, the steps below close it. */
+.motion .stage:not(.sides) .fl-l { --a: -26deg; }
+.motion .stage:not(.sides) .fl-r { --a: 26deg; }
+.motion .stage:not(.tops) .fl-f { --a: -36deg; }
+.motion .stage:not(.tops) .fl-b { --a: 36deg; }
+.motion .stage:not(.taped) .tape, .motion .stage:not(.taped) .tp { --t: 0; }
+.motion .lbl { display: none; }
+.motion .stage.done .lift { transform: translateY(-86px) scale3d(0,0,0); }
+.motion .stage::after {
+  content: ""; position: absolute; inset: 85px 300px; pointer-events: none;
+  background: url("../assets/Parcel-1024.png") center / contain no-repeat;
+  opacity: 0; transform: scale(.72);
+  transition: opacity .16s ease, transform .32s cubic-bezier(.2,.8,.3,1);
+}
+.motion .stage.done::after { opacity: 1; transform: scale(1); transition-delay: .12s; }
+.stage.resetting *, .stage.resetting::after { transition: none !important; }
+.motion .packed { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
+.motion .packed.show { opacity: 1; transform: none; }
+.motion .stage.done ~ .packed { opacity: 1; }
+
+/* Second opinion: two agents side by side, the review handed across */
+.duo { position: relative; border-radius: 16px; background: #fbfbf9; border: 1.5px solid var(--rule); box-shadow: 0 30px 70px -36px rgba(17,17,17,.4); overflow: hidden; font: 12.5px/1.55 var(--mono); }
+.duo .bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-bottom: 1.5px solid var(--rule); background: #fff; }
+.duo .bar i { width: 10px; height: 10px; border-radius: 50%; background: #e2e2dc; }
+.duo .bar .tab { margin-left: 10px; display: flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--sans); color: var(--ink-2); padding: 6px 10px; border-radius: 7px; }
+.duo .bar .tab.on { color: var(--ink); background: var(--bg-2); }
+.duo .bar .tab .mk, .duo .pane h5 .mk { width: 16px; height: 16px; border-radius: 4px; display: inline-grid; place-items: center; font: 800 10px/1 var(--mono); color: #fff; }
+.mk.cc { background: #d97757; } .mk.cx { background: #111; }
+.duo .panes { display: grid; grid-template-columns: 1fr 0fr; min-height: 340px; transition: grid-template-columns .55s cubic-bezier(.3,1.25,.5,1); }
+.duo.two .panes { grid-template-columns: 1fr 1fr; }
+.duo .pane { position: relative; min-width: 0; overflow: hidden; padding: 14px 16px 18px; }
+.duo .pane + .pane { border-left: 1.5px solid var(--rule); background: #fff; }
+.duo .pane h5 { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font: 650 12.5px/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
+.duo .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-2); }
+.duo .ln b { color: var(--ink); font-weight: 650; }
+.duo .ln.ok { color: var(--green); }
+.duo .ln.me { color: var(--ink); }
+.duo .ln.dim { color: var(--ink-3); }
+.duo .ln.wrap { white-space: normal; }
+.duo .ln.hit { background: #fff4ee; border-radius: 6px; padding: 2px 6px; margin: 2px -6px; white-space: normal; color: var(--ink); }
+.duo .later { display: none; }
+.duo .later.show { display: block; animation: lnIn .35s cubic-bezier(.2,.7,.2,1) both; }
+.duo .bar .tab.later.show { display: flex; }
+html:not(.motion) .duo .panes { grid-template-columns: 1fr 1fr; }
+html:not(.motion) .duo .later { display: block; }
+html:not(.motion) .duo .bar .tab.later { display: flex; }
+html:not(.motion) .duo .corner .c-send { display: inline-flex; }
+@keyframes lnIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.duo .pane h5 .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.duo .corner { margin-left: auto; flex: none; display: flex; gap: 6px; align-items: center; margin-top: -6px; margin-bottom: -6px; font: 600 12px/1 var(--sans); }
+.duo .corner > * { display: none; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 7px; white-space: nowrap; }
+.duo .corner .show { display: inline-flex; animation: lnIn .3s cubic-bezier(.2,.7,.2,1) both; }
+.duo .c-ask { color: var(--ink-2); background: var(--bg-2); }
+.duo .c-ask.press { background: #e6e6e0; transform: scale(.96); transition: transform .12s, background .12s; }
+.duo .c-work { color: var(--ink-3); }
+.duo .c-work::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #d0d0ca; border-top-color: var(--ink-3); animation: dspin .8s linear infinite; }
+@keyframes dspin { to { transform: rotate(360deg); } }
+.duo .c-send { color: var(--ink); background: #fff; border: 1.5px solid var(--rule); }
+.duo .c-send.press { transform: scale(.96); background: var(--bg-2); transition: transform .12s, background .12s; }
+.duo .c-sent { color: var(--green); }
+.duo .parcel { position: absolute; left: 0; top: 0; z-index: 3; width: 34px; height: 26px; border-radius: 5px; background: #c8915a; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12), 0 8px 16px -8px rgba(0,0,0,.5); opacity: 0; pointer-events: none; }
+.duo .parcel::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 7px; margin-left: -3.5px; background: rgba(255,226,150,.85); }
+@media (max-width: 700px) { .duo.two .panes { grid-template-columns: 1fr; } .duo .pane + .pane { border-left: 0; border-top: 1.5px solid var(--rule); } .duo .panes { min-height: 0; } }
+
+/* ---- Running gradient border ---- */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.glow { position: relative; }
+.glow::after { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 62%, rgba(217,119,87,0) 64%, #d97757 78%, #f2b9a1 84%, rgba(255,90,31,.9) 88%, transparent 94%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 5s linear infinite; }
+@keyframes spin { to { --ang: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .glow::after { animation: none; opacity: .5; } }
+
+/* ---- Spotlights ---- */
+.spot .split { align-items: center; }
+.spot.rev .split > :first-child { order: 2; }
+@media (max-width: 900px) { .spot.rev .split > :first-child { order: 0; } }
+.mock { background: #fff; border: 1.5px solid var(--rule); border-radius: 18px; box-shadow: 0 30px 60px -36px rgba(17,17,17,.35); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip-row span { font: 13px/1 var(--mono); padding: 7px 10px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); }
+
+/* Phone mock */
+.phone-pair { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.phone { width: 290px; border-radius: 42px; background: #1c1c1e; padding: 4px; outline: 1px solid #3a3a3c; outline-offset: -2px; box-shadow: 0 40px 70px -40px rgba(17,17,17,.6); flex: none; }
+.phone .scr { background: #f7f7f5; border-radius: 38px; overflow: hidden; min-height: 560px; display: flex; flex-direction: column; }
+.phone .notch { width: 84px; height: 24px; border-radius: 12px; background: #111; margin: 11px auto 6px; }
+.phone h4 { margin: 8px 18px 10px; font: 750 24px/1 var(--sans); letter-spacing: -.02em; }
+.phone .seg { display: flex; margin: 0 18px 12px; background: #ececea; border-radius: 9px; padding: 2px; font-size: 12.5px; font-weight: 600; }
+.phone .seg span { flex: 1; text-align: center; padding: 5px 0; border-radius: 7px; color: var(--ink-2); }
+.phone .seg span.a { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.phone .ag { margin: 0 12px 8px; background: #fff; border-radius: 14px; padding: 11px 13px; font-size: 13px; }
+.phone .ag .t { display: flex; align-items: center; gap: 7px; font-weight: 650; font-size: 14px; }
+.phone .ag .t i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+.phone .ag.wait .t i { background: var(--orange); }
+.phone .ag.idle .t i { background: #c8c8c2; }
+.phone .ag .m { color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+.phone .ag q { display: block; margin-top: 8px; color: var(--ink); quotes: none; background: #fff4ee; border-radius: 9px; padding: 8px 10px; }
+.phone .ag .btns { display: flex; gap: 6px; margin-top: 8px; }
+.phone .ag .btns span { flex: 1; text-align: center; border-radius: 9px; padding: 7px 0; font-weight: 650; background: #ececea; }
+.phone .ag .btns span:first-child { background: var(--ink); color: #fff; }
+.phone .ask { margin: auto 12px 14px; background: #fff; border-radius: 22px; padding: 11px 14px; color: var(--ink-3); font-size: 13px; border: 1px solid var(--rule); }
+.relay-line { display: grid; gap: 10px; font: 13px/1.3 var(--mono); color: var(--ink-2); }
+.relay-line div { display: flex; align-items: center; gap: 10px; }
+.relay-line b { display: inline-block; border: 1.5px solid var(--ink); border-radius: 8px; padding: 6px 9px; background: #fff; color: var(--ink); font-weight: 600; }
+.relay-line .dash { flex: 1; min-width: 30px; height: 0; border-top: 2px dashed var(--ink-3); }
+@media (max-width: 700px) { .relay-col { display: none; } }
+
+/* ---- Motion (only with .motion: JS on and motion allowed) ---- */
+.motion .fx { opacity: 0; filter: blur(10px); transform: translateY(14px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), filter .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 45ms + var(--d, 0ms)); }
+.motion .fx.in { opacity: 1; filter: none; transform: none; }
+.motion .rise { opacity: 0; transform: translateY(48px) scale(.97); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.motion .rise.in { opacity: 1; transform: none; }
+/* Numbers that roll in like a till: each digit is a strip of 0-9 twice over. */
+.roll { display: inline-flex; vertical-align: baseline; line-height: 1.15; height: 1.15em; overflow: hidden; }
+.roll .dg { display: block; }
+.roll .dg i { display: block; font-style: normal; height: 1.15em; }
+.roll .dg { transition: transform 1.5s cubic-bezier(.16,.84,.24,1); transition-delay: calc(var(--d, 0) * 90ms); }
+.motion h1 .w, .motion h2 .w { display: inline-block; white-space: pre; }
+.motion .shot { perspective: 1600px; }
+.motion .shot img.app { transform-origin: 50% 0; will-change: transform; transform: rotateX(var(--tilt, 0deg)) scale(var(--sc, 1)); }
+.motion .label { opacity: 0; transform: translate(30px, -40px) rotate(-14deg) scale(1.08); transition: opacity .45s ease, transform .7s cubic-bezier(.3,1.4,.5,1); }
+.motion .label.in { opacity: 1; transform: rotate(-4deg); }
+.motion .track li { opacity: .25; transition: opacity .5s ease; }
+.motion .track li .dot { transition: background .4s ease, border-color .4s ease, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.motion .track li.lit { opacity: 1; }
+.motion .track li.lit .dot { border-color: var(--ink); transform: scale(1.15); }
+.motion .track li.lit.done .dot { border-color: var(--green); }
+.motion .track li:not(.lit).done .dot { background: #fff; border-color: var(--ink-3); }
+.motion .track li:not(.lit).done b { color: var(--ink); }
+.motion .track header .ok { opacity: 0; transition: opacity .5s ease; }
+.motion .track.arrived header .ok { opacity: 1; }
+.motion .track li::after { content: ""; position: absolute; left: 76px; top: 26px; width: 2px; height: 0; background: var(--ink); transition: height .4s ease; }
+.motion .track li.lit:not(:last-child)::after { height: calc(100% - 14px); }
+.motion .track li:last-child::after { display: none; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-ftp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></g></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-4 4.3-10.5 7.3"/></g></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></g></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/><path d="M12 15V10M9.8 12l2.2-2.2 2.2 2.2"/></g></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M9 12.5h.01M15 12.5h.01M9.5 16h5"/></g></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g></symbol>
+  <symbol id="i-checks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></g></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></g></symbol>
+</svg>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../assets/Parcel-128.png" alt="">Parcel</a>
+    <nav>
+      <a href="#hooks" class="hide-sm">Ajanlar</a>
+      <a href="#track" class="hide-sm">Deploy</a>
+      <a href="#phone" class="hide-sm">iPhone</a>
+      <details class="lang"><summary aria-label="Language" title="Language"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></g></svg><span>TR</span></summary><div class="lang-menu"><a href="/" hreflang="en" lang="en"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>English</span><small>EN</small></a><a href="/zh-cn/" hreflang="zh-CN" lang="zh-CN"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>简体中文</span><small></small></a><a href="/es/" hreflang="es" lang="es"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Español</span><small>ES</small></a><a href="/fr/" hreflang="fr" lang="fr"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Français</span><small>FR</small></a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Português</span><small>PT</small></a><a href="/de/" hreflang="de" lang="de"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Deutsch</span><small>DE</small></a><a href="/ja/" hreflang="ja" lang="ja"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>日本語</span><small></small></a><a href="/tr/" hreflang="tr" lang="tr" aria-current="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Türkçe</span><small>TR</small></a></div></details>
+      <a href="https://github.com/parcelrs/parcel" class="gh" aria-label="GitHub'daki kaynak kodu" title="GitHub'daki kaynak kodu"><svg><use href="#i-github"/></svg></a>
+      <a class="btn sm primary" href="#get">İndir</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+   <div class="hero-grid">
+    <div class="hero-copy">
+    <div class="what">Ücretsiz ve açık kaynak · 1.0 çıktı</div>
+    <h1>Bekleyen ajanı gör. Yazdığını yayına al.</h1>
+    <p class="lede">Claude Code, Codex ve diğerlerini yan yana çalıştır, seni bekleyene cevap ver (telefondan bile), sonucu sunucuna ya da buluta gönder. Tek bir native uygulama, hesap yok.</p>
+
+    <div class="cta">
+      <a class="btn primary" href="#get">Parcel'i indir, ücretsiz</a>
+      <a class="btn" href="https://github.com/parcelrs/parcel"><svg><use href="#i-github"/></svg>Kaynak kodu</a>
+    </div>
+    <p class="fine">Mac, Windows ve Linux için · Açık kaynak (MIT) · Hesap yok · Takip yok</p>
+    </div>
+    <div class="hero-art">
+    <div class="stage-wrap" id="stage-wrap" aria-label="Kim bekliyor, İkinci görüş, Limitler, iPhone ve Yayına al, tek bir Parcel'de paketlendi">
+     <div class="stage" id="stage">
+      <div class="card" style="left:30px;top:74px"><svg><use href="#i-bell"/></svg><b>Kim bekliyor</b><small>seni bekleyen ajan</small></div>
+      <div class="card" style="left:205px;top:24px"><svg><use href="#i-checks"/></svg><b>İkinci görüş</b><small>Codex, Claude'u kontrol eder</small></div>
+      <div class="card" style="left:375px;top:0px"><svg><use href="#i-gauge"/></svg><b>Limitler</b><small>hesabı senin yerine değiştirir</small></div>
+      <div class="card" style="left:545px;top:24px"><svg><use href="#i-phone"/></svg><b>iPhone</b><small>her yerden cevap ver</small></div>
+      <div class="card" style="left:720px;top:74px"><svg><use href="#i-cloud"/></svg><b>Yayına al</b><small>sunucuya ya da buluta</small></div>
+      <div class="lift"><div class="bump">
+        <div class="scene">
+          <div class="floor"></div>
+          <div class="face f-bottom"></div>
+          <div class="face f-back"></div>
+          <div class="face f-left"><i class="tp"></i></div>
+          <div class="face f-right"><i class="tp"></i></div>
+          <div class="pk"><svg><use href="#i-bell"/></svg>Kim bekliyor</div>
+          <div class="pk"><svg><use href="#i-checks"/></svg>İkinci görüş</div>
+          <div class="pk"><svg><use href="#i-gauge"/></svg>Limitler</div>
+          <div class="pk"><svg><use href="#i-phone"/></svg>iPhone</div>
+          <div class="pk"><svg><use href="#i-cloud"/></svg>Yayına al</div>
+          <div class="face f-front"><div class="lbl"><div class="r"><img src="../assets/Parcel-128.png" alt=""><b>Parcel</b><i>SHIP IT</i></div><div class="bc"></div><span>PROMPT → PROD</span></div></div>
+          <div class="flap fl-l"></div>
+          <div class="flap fl-r"></div>
+          <div class="flap fl-f"></div>
+          <div class="flap fl-b"></div>
+          <div class="tape"></div>
+        </div>
+      </div></div>
+     </div>
+    </div>
+    <p class="packed" id="packed">Seni bekleyen ajandan production'a, tek bir pakette.<button type="button" id="repack">Yeniden paketle ↻</button></p>
+    </div>
+   </div>
+
+<div id="hooks" class="hooks">
+        <div class="hook-grid">
+          <a class="hook" href="#phone">
+            <span class="hk-n">01</span>
+            <b>Bekleyeni gör</b>
+            <span>On beş oturum açık, cevabını bekleyen hemen göze çarpıyor. Masandan ya da telefonundan, kendi şifreli relay'in üzerinden cevap ver.</span>
+          </a>
+          <a class="hook" href="#second">
+            <span class="hk-n">02</span>
+            <b>İkinci bir görüş</b>
+            <span>Claude yazar, Codex inceler, düzeltmeleri kendi aralarında hallederler. Sen aradaki yazışmayı değil, sonucu okursun.</span>
+          </a>
+          <a class="hook" href="#accounts">
+            <span class="hk-n">03</span>
+            <b>Limit seni durdurmaz</b>
+            <span>5 saatlik ya da haftalık limite yaklaşınca Parcel en çok hakkı kalan hesaba geçer. Çalışan ajanlar devam eder.</span>
+          </a>
+        </div>
+    </div>
+
+    <div class="shot">
+      <img class="app" src="../img/agent.webp" alt="acme-store üzerinde çalışan Claude Code ile Parcel: solda projeler ve worktree'ler, ortada ajan, sağda projenin dosyaları, üstte harcaması" width="2000" height="1265">
+      <div class="label" aria-hidden="true">
+        <div class="row"><div><span class="k">FROM</span>your editor</div><div class="svc">SHIP IT</div></div>
+        <div class="row"><div><span class="k">TO</span>production</div><div><span class="k">VIA</span>SFTP · Vercel</div></div>
+        <div class="bars"><svg id="barcode" preserveAspectRatio="none"></svg><span>PRCL 0001 MIT</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="second" class="spot rev">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">İkinci görüş</div>
+      <h2>Bir ajan yazar. Diğeri kontrol eder.</h2>
+      <p class="sub">Claude Code işini bitirince tek tıkla Codex'ten az önce yaptığını incelemesini istersin: ondan ne istendiğini, ne yaptığını söylediğini ve diff'i. İnceleme, sen dediğinde düzeltilmek üzere Claude Code'a geri gider.</p>
+      <div class="notes">
+        <div><b>Başka bir modelden taze bir göz.</b> Codex, Antigravity, Gemini ya da elindeki herhangi bir ajan, işi hemen yanındaki sekmede inceler. Okur, düzenlemez.</div>
+        <div><b>Notu sen iletirsin.</b> <em>Send to Claude Code</em> incelemeyi hemen ya da Claude Code boşa çıkar çıkmaz teslim eder. Ajanlar arkandan kendi aralarında döngüye girip konuşmaz.</div>
+        <div><b>Ajanlar birbirini okuyabilir.</b> Herhangi bir Parcel terminalinde <code>parcel read codex --reply</code> başka bir ajanın son cevabını yazdırır, <code>parcel ls</code> ise hepsini listeler.</div>
+      </div>
+      <div class="chip-row"><span>Claude Code</span><span>Codex</span><span>Antigravity</span><span>herhangi bir ikili</span></div>
+    </div>
+    <div class="duo" id="duo" aria-label="Claude Code bir CSV içe aktarma özelliğini bitirir; Codex onu inceler ve iki hata bulur; inceleme geri gönderilir ve Claude Code hataları düzeltir">
+      <div class="bar"><i></i><i></i><i></i><span class="tab on"><span class="mk cc">✻</span>CSV import</span><span class="tab t-cx later"><span class="mk cx">&gt;_</span>Second opinion</span></div>
+      <div class="panes">
+        <div class="pane" id="duo-cc">
+          <h5><span class="mk cc">✻</span><span class="nm">Claude Code</span><span class="corner"><span class="c-ask">◎ Second opinion ▾</span><span class="c-work">Codex is reviewing</span><span class="c-send">Send to Claude Code ↵</span><span class="c-sent">✓ Sent</span></span></h5>
+          <div class="ln me">&gt; Add CSV import: <b>ledger import statement.csv</b></div>
+          <div class="ln">⏺ Write(src/csv_import.rs)</div>
+          <div class="ln">⏺ Bash(cargo test)</div>
+          <div class="ln ok">&nbsp;&nbsp;⎿ 3 passed</div>
+          <div class="ln">⏺ Done: each row is a transaction.</div>
+          <div class="later l-back ln me" style="margin-top:10px">&gt; A second opinion from Codex…</div>
+          <div class="later l-back2 ln">⏺ Codex is right on both. Fixing.</div>
+          <div class="later l-back3 ln">⏺ Update(src/csv_import.rs)</div>
+          <div class="later l-back4 ln ok">&nbsp;&nbsp;⎿ 5 passed</div>
+        </div>
+        <div class="pane" id="duo-cx">
+          <h5><span class="mk cx">&gt;_</span>Codex · reviewing</h5>
+          <div class="later l-cx1 ln">• Ran parcel read claude --reply</div>
+          <div class="later l-cx2 ln">• Ran git diff --stat</div>
+          <div class="later l-cx3 ln dim">&nbsp;&nbsp;└ src/csv_import.rs | 58 +++</div>
+          <div class="later l-cx4 ln me" style="margin-top:8px">• Two problems, most serious first:</div>
+          <div class="later l-cx5 ln hit">1. csv_import.rs:14 unwrap() panics on an empty statement</div>
+          <div class="later l-cx6 ln hit">2. csv_import.rs:22 splits “Acme, Inc.” into two columns</div>
+        </div>
+      </div>
+      <div class="parcel" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="accounts" class="spot">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">AI hesapları</div>
+      <h2>Limite mi takıldın? Parcel hesabı senin yerine değiştirir.</h2>
+      <p class="sub">Kullandığın hesap 5 saatlik limitinin <span class="roll">%90</span>'ına ya da haftalık limitinin <span class="roll">%95</span>'ine ulaşınca Parcel, kayıtlı hesaplardan en çok hakkı kalana geçer. Çalışan ajanlar devam eder: yeniden başlatma yok, kaybolan konuşma yok.</p>
+      <div class="notes">
+        <div><b>Ya da tek tıkla kendin değiştir.</b> Her planın 5 saatlik ve haftalık kullanımı ve ne zaman sıfırlanacağı gözünün önünde.</div>
+        <div><b>Proje başına harcama.</b> Her proje ve worktree'nin maliyeti, ajanların bilgisayarındaki kendi loglarından hesaplanır.</div>
+        <div><b>Tempo grafiği</b>, limit sıfırlanmadan hakkının bitip bitmeyeceğini gösterir.</div>
+      </div>
+      <div class="chip-row"><span>Claude Code</span><span>Codex</span><span>aisw ile</span></div>
+    </div>
+    <div class="pops" id="pops">
+      <img class="pop-spend" src="../img/spend.webp" alt="Harcama: acme-store son 30 günde $44.66 tuttu, her gün için bir çubuk" width="677" height="731" loading="lazy">
+      <img class="pop-limits" src="../img/limits.webp" alt="Limitler: iş ve kişisel Claude hesapları, 5 saatlik ve haftalık kullanımlarıyla; limite yaklaşınca otomatik geçiş açık" width="677" height="592" loading="lazy">
+      <img class="pop-toast" src="../img/toast.webp" alt="Claude Code limitine yaklaştı: personal hesabına geçildi (%79 kaldı)" width="802" height="60" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="phone" class="spot rev">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">iPhone uygulaması</div>
+      <h2>Ajanların cebinde.</h2>
+      <p class="sub">Tüm ajanları bir bakışta gör, seni bekleyene cevap ver, sıradaki adımını onayla ya da herhangi bir projede yenisini başlat. AI hesaplarını da telefondan değiştir.</p>
+      <div class="notes">
+        <div><b>Kendi çalıştırdığın bir relay üzerinden.</b> Parcel senin küçük sunucuna bağlanır, telefon da oraya. Barındırılan bir servis yok, hesap yok, Mac'inde dinleyen hiçbir şey yok.</div>
+        <div><b>Uçtan uca şifreli</b> (AES-256-GCM); anahtar, QR kodla eşleştirirken oluşturulur. Relay okuyamadığı baytları iletir ve hiçbir şey saklamaz.</div>
+        <div><b>O da açık kaynak</b> (MIT, Swift). Kendi Apple geliştirici takımınla derlersin. Uygulama açıkken her şey çalışır; kapalıyken bildirim gelmesi için relay'inin bunları aynı takımın push anahtarıyla göndermesi gerekir.</div>
+      </div>
+      <div class="relay-line relay-col" style="margin-top:26px">
+        <div><b>Mac'indeki Parcel</b><span class="dash"></span><b>Relay'in</b><span class="dash"></span><b>iPhone</b></div>
+      </div>
+      <p class="btn-row" style="margin-top:22px"><a class="btn sm" href="https://github.com/parcelrs/parcel/blob/main/relay/README.md">Relay'ini kur →</a> <a class="btn sm" href="https://github.com/parcelrs/parcel-phone"><svg><use href="#i-github"/></svg>iPhone uygulaması</a></p>
+    </div>
+    <div class="phone-pair">
+      <div class="phone glow" style="border-radius:44px">
+        <div class="scr">
+          <div class="notch"></div>
+          <h4>Agents</h4>
+          <div class="seg"><span class="a">All</span><span>Waiting 1</span><span>Projects</span></div>
+          <div class="ag wait"><div class="t"><i></i>Portfolio grid</div><div class="m">studio-site · Claude Code · 1 min ago</div><q>Run the database migration on staging?</q><div class="btns"><span>Yes</span><span>No</span><span>Reply</span></div></div>
+          <div class="ag"><div class="t"><i></i>Apple Pay checkout</div><div class="m">acme-store · Codex · working</div></div>
+          <div class="ag idle"><div class="t"><i></i>CSV import</div><div class="m">ledger-cli · Claude Code · 12 min ago</div></div>
+          <div class="ask">New agent in acme-store…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="track">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Sonra yayına al</div>
+      <h2>Her değişikliği production'a kadar kargo gibi takip et.</h2>
+      <p class="sub">Parcel işini ilk commit'ten canlı siteye kadar adım adım götürür. Nerede olduğunu ve sırada ne olduğunu hep görürsün.</p>
+      <div class="notes">
+        <div><b>Her adım için bir buton.</b> Push et, pull request'i aç, kırmızı yanan check'i düzelt, merge et, deploy et. Her adımı ister sen yap, ister bir AI ajanına ver.</div>
+        <div><b>Nerede çalışıyorsa oraya deploy et.</b> SFTP ya da FTP ile kendi sunucun veya Cloudflare, Vercel, Netlify, Firebase, Fly, Render, Heroku, Railway, Supabase, Convex ve Docker Compose.</div>
+      </div>
+    </div>
+    <div class="track glow">
+      <header><b>acme-store · checkout-apple-pay</b><span class="ok">● Delivered</span></header>
+      <ol>
+        <li class="done"><time><span class="roll">12:04</span></time><i class="dot"></i><div><b>Delivered</b><span>Deployed to Production</span><div class="who">Vercel · acme-store.com</div></div></li>
+        <li><time><span class="roll">12:01</span></time><i class="dot"></i><div><b>Out for delivery</b><span>Merged into main</span></div></li>
+        <li><time><span class="roll">11:52</span></time><i class="dot"></i><div><b>Cleared customs</b><span>All checks passed</span><div class="who">an agent fixed 1 failing test</div></div></li>
+        <li><time><span class="roll">11:40</span></time><i class="dot"></i><div><b>In transit</b><span>Pull request #128 opened</span></div></li>
+        <li><time><span class="roll">11:38</span></time><i class="dot"></i><div><b>Picked up</b><span>Commit “Checkout: Apple Pay button”</span><div class="who">7 files changed</div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="box">
+  <div class="wrap">
+    <div class="eyebrow">Kutuda ne var</div>
+    <h2>Bir projenin ihtiyacı olan her şey kutuda.</h2>
+    <div class="manifest">
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Sunucu bağlantıları</div><div class="d">SFTP, FTP ve FTPS. Yalnızca değişenleri yükle, dosyaları sunucuda düzenle, sürükle bırak.</div></div>
+      <div class="item"><div class="q"><span class="roll">11×</span></div><div class="n">Deploy hedefleri</div><div class="d">Proje klasörlerinde ortamları ve komutlarıyla birlikte kendiliğinden bulunur.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Değişiklikler ve geçmiş</div><div class="d">Değişen her dosya yan yana. Tek bir satırı, bir dosyayı ya da koca bir commit'i geri al.</div></div>
+      <div class="item"><div class="q"><span class="roll">12×</span></div><div class="n">AI kodlama ajanları</div><div class="d">Claude Code, Codex, Gemini, Copilot, Cursor ve dahası, sekmelerde. Kimin çalıştığını, kimin seni beklediğini gör; birinin işini diğerine incelet.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Proje paneli</div><div class="d">Her klasördeki uygulamalar ve dev sunucuları: başlat, durdur, portu gör.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">iPhone uygulaması</div><div class="d">Kendi çalıştırdığın küçük bir relay üzerinden ajanlara telefondan cevap ver, yenilerini başlat.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Hesap değiştirici</div><div class="d">Plan limitleri bir bakışta, AI hesapların arasında tek tıkla geçiş.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Menü çubuğunda sunucu listesi</div><div class="d">Bilgisayarında çalışan her dev sunucusu; projesi, bellek kullanımı ve durdurma butonuyla.</div></div>
+      <div class="item"><div class="q"><span class="roll">1×</span></div><div class="n">Taşınma kiti</div><div class="d">Projelerini VS Code, Cursor, JetBrains, Zed ve diğerlerinden, bağlantılarını Transmit, FileZilla, Cyberduck ya da <code>~/.ssh/config</code> dosyasından getirir.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="look">
+  <div class="wrap">
+    <div class="eyebrow">Bir göz at</div>
+    <h2>Mock-up değil, gerçek uygulama.</h2>
+    <div class="seg" role="tablist" aria-label="Ekranlar">
+      <i class="seg-pill" aria-hidden="true"></i>
+      <button role="tab" aria-selected="true">Deck</button>
+      <button role="tab" aria-selected="false">Ajanlar</button>
+      <button role="tab" aria-selected="false">Hedefler</button>
+      <button role="tab" aria-selected="false">Deploy</button>
+      <button role="tab" aria-selected="false">Geçmiş</button>
+      <button role="tab" aria-selected="false">Sunucular</button>
+    </div>
+    <p class="cap" id="look-cap">Tüm ajanlar bir bakışta. Seni bekleyen en başta; tek tıkla cevaplarsın.</p>
+    <div class="frames">
+      <img class="on" src="../img/deck.webp" alt="Deck: ajanı olan her proje, seni bekleyen en başta, ve commit'lenecek değişiklikler" width="2000" height="1265" loading="lazy" data-cap="Tüm ajanlar bir bakışta. Seni bekleyen en başta; tek tıkla cevaplarsın.">
+      <img src="../img/agent.webp" alt="acme-store'da çalışan bir ajan" width="2000" height="1265" loading="lazy" data-cap="Claude Code, dosyalarının yanında bir sekmede. Bu projedeki harcaması başlık çubuğunda.">
+      <img src="../img/goals.webp" alt="Hedefler: her projenin hedefi; adımları, commit'leri, bütçesi ve üzerinde çalışan ajan" width="2000" height="1265" loading="lazy" data-cap="Her projeye bir hedef: adımları, onları yapan commit'ler, sıradakinde çalışan ajan ve maliyeti.">
+      <img src="../img/deploy.webp" alt="Bir Next.js uygulamasının sayfası: yüklendiği sunucu, preview ya da production'a deploy, script'leri" width="2000" height="1265" loading="lazy" data-cap="Her uygulama nasıl yayına çıkacağını bilir: SFTP ile yükle, preview ya da production'a deploy et, script'lerini çalıştır.">
+      <img src="../img/history.webp" alt="Geçmiş: main ve iki worktree'nin commit'leri" width="2000" height="1265" loading="lazy" data-cap="Her branch ve worktree'nin geçmişi, içlerinde çalışan ajanların yanında.">
+      <img src="../img/connections.webp" alt="Bağlantılar: tüm projeler için ortak ve projeye özel FTPS ve SFTP sunucuları" width="2000" height="1265" loading="lazy" data-cap="Tüm projeler için sunucuların ve bir projenin kendi .vscode/sftp.json dosyasında getirdikleri.">
+    </div>
+  </div>
+</section>
+
+<section id="tray" class="spot">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Menü çubuğu</div>
+      <h2>Bilgisayarındaki her dev sunucusu bir tık uzağında.</h2>
+      <p class="sub">Bir portu dinleyen her şey menü çubuğunda listelenir: hangi projeye ait, ne zamandır çalışıyor, ne kadar kaynak kullanıyor. Birini tarayıcıda aç, süreçlerine bak ya da unuttuklarını durdur.</p>
+      <div class="notes">
+        <div><b>Unutulan sunucular ortaya çıkar.</b> Birkaçını seçip birlikte durdur; liste ne kadar bellek kazandığını söyler.</div>
+        <div><b>Parcel'den de başlatabilirsin.</b> Her projenin paneli dev komutlarını ve portlarını bilir.</div>
+      </div>
+    </div>
+    <div class="tray-shot">
+      <img src="../img/tray.webp" alt="Parcel'in menü çubuğu listesi: portları, çalışma süreleri, bellek ve CPU kullanımlarıyla yerel sunucular" width="839" height="605" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="care">
+  <div class="wrap">
+    <div class="eyebrow">Dikkatli taşıyın</div>
+    <h2>Projelerin sende kalır.</h2>
+    <div class="care">
+      <div>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20s6-10 16-10 16 10 16 10-6 10-16 10S4 20 4 20z"/><circle cx="20" cy="20" r="4"/><path d="M6 34L34 6"/></svg>
+        <b>Takip yok</b><span>Telemetri yok, analitik yok. Parcel senin hakkında kimseye rapor vermez.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="14" r="6"/><path d="M8 34c1.5-7 6-10 12-10s10.5 3 12 10M6 34L34 6"/></svg>
+        <b>Hesap yok</b><span>İndir ve kullan. Üye olman gereken bir şey yok.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3"/><path d="M14 18v-5a6 6 0 0 1 12 0v5M20 25v3"/></svg>
+        <b>Parolalar senin kararın</b><span>Yalnızca sen istersen kaydedilir. Sunucu anahtarları doğrulanır.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="28" height="11" rx="3"/><rect x="6" y="23" width="28" height="11" rx="3"/><path d="M12 11.5h.01M12 28.5h.01"/></svg>
+        <b>Kendi relay'in</b><span>Telefon bağlantısı kendi sunucunda, uçtan uca şifreli çalışır.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l13 5v10c0 8-5.5 14-13 17C12.5 33 7 27 7 19V9z"/><path d="M14 20l4 4 8-8"/></svg>
+        <b>İmzalı güncellemeler</b><span>Her güncelleme imzalıdır ve kurulmadan önce doğrulanır.</span>
+      </div>
+    </div>
+    <details class="talks">
+      <summary>Parcel'in bağlandığı tüm adresler</summary>
+      <table>
+        <tr><td>Sunucuların</td><td>Eklediklerin, SFTP / FTP / SSH üzerinden</td></tr>
+        <tr><td>GitHub</td><td>Pull request'ler, check'ler ve Parcel'in kendi imzalı güncellemeleri</td></tr>
+        <tr><td>npm ve ajanların sürüm sayfaları</td><td>Kurduğun araçlar için güncelleme bildirimleri</td></tr>
+        <tr><td><code>models.dev</code></td><td>Ajanların maliyetini göstermek için AI model fiyatları</td></tr>
+        <tr><td>Kurduysan relay'in</td><td>Telefon uygulaması</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<div class="get" id="get">
+  <div class="wrap">
+    <h2>Parcel'i indir.</h2>
+    <p class="sub">Ücretsiz ve açık kaynak. Parcel 1.0, Mac, Windows ve Linux için çıktı.</p>
+    <div class="dl">
+      <a class="btn white" id="dl-main" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-aarch64-apple-darwin.zip"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg><span id="dl-label">Mac için indir</span></a>
+      <span class="dl-meta">1.0 · <span id="dl-what">Apple silicon</span> · <a href="https://github.com/parcelrs/parcel/releases/latest">Sürüm notları</a></span>
+    </div>
+    <p class="dl-other">Diğer sürümler:
+      <a data-dl="mac" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-aarch64-apple-darwin.zip">Apple silicon Mac</a><span> · </span>
+      <a data-dl="intel" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-x86_64-apple-darwin.zip">Intel Mac</a><span> · </span>
+      <a data-dl="win" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-x86_64-pc-windows-msvc.zip">Windows</a><span> · </span>
+      <a data-dl="linux" href="https://github.com/parcelrs/parcel/releases/latest/download/Parcel-x86_64-unknown-linux-gnu.tar.gz">Linux</a>
+    </p>
+    <p class="first-open" data-for="mac"><b>İlk açışta</b> macOS uygulamayı durdurur, çünkü uygulama henüz notarize edilmedi. Sistem Ayarları › Gizlilik ve Güvenlik'i aç, aşağı kaydır ve <b>Yine de Aç</b>'a bas. Sonrasında diğer uygulamalar gibi açılır.</p>
+    <p class="first-open" data-for="win" hidden><b>Açmak için</b> zip'i aç ve <b>Parcel.exe</b> dosyasını çalıştır. Uygulama henüz imzalı olmadığı için Windows bilgisayarını koruduğunu söyleyebilir: önce <b>Ek bilgi</b>, sonra <b>Yine de çalıştır</b>'a bas.</p>
+    <p class="first-open" data-for="linux" hidden><b>Açmak için</b> arşivi aç ve <code>./parcel</code> komutunu çalıştır. Tepsi simgesi GTK 3 ve AppIndicator kütüphanelerini kullanır (Ubuntu'da <code>libgtk-3-0</code>, <code>libayatana-appindicator3-1</code>).</p>
+    <details class="src">
+      <summary>Ya da kaynak koddan derle</summary>
+    <p class="sub sm">Kendin derlemek için üç komut ve <a href="https://rustup.rs">Rust</a> yeterli.</p>
+    <div class="tabs" role="tablist" id="os-tabs">
+      <button role="tab" aria-selected="true" data-os="mac">macOS</button>
+      <button role="tab" aria-selected="false" data-os="linux">Linux</button>
+      <button role="tab" aria-selected="false" data-os="win">Windows</button>
+    </div>
+    <div class="panel" data-os="mac">
+      <div class="term"><button class="copy">Kopyala</button>
+<pre><span class="p">$ </span>git clone https://github.com/parcelrs/parcel.git
+<span class="p">$ </span>cd parcel
+<span class="p">$ </span>./scripts/bundle-macos.sh "$HOME/Applications"
+<span class="c"># Parcel.app is now in your Applications folder</span></pre></div>
+    </div>
+    <div class="panel" data-os="linux" hidden>
+      <div class="term"><button class="copy">Kopyala</button>
+<pre><span class="c"># Ubuntu: libraries it builds against</span>
+<span class="p">$ </span>sudo apt install build-essential pkg-config libfontconfig-dev libwayland-dev libxkbcommon-x11-dev libx11-xcb-dev libxcb1-dev libvulkan-dev libssl-dev libgtk-3-dev libayatana-appindicator3-dev libxdo-dev libdbus-1-dev
+<span class="p">$ </span>git clone https://github.com/parcelrs/parcel.git
+<span class="p">$ </span>cd parcel
+<span class="p">$ </span>cargo run --release</pre></div>
+    </div>
+    <div class="panel" data-os="win" hidden>
+      <div class="term"><button class="copy">Kopyala</button>
+<pre><span class="p">&gt; </span>git clone https://github.com/parcelrs/parcel.git
+<span class="p">&gt; </span>cd parcel
+<span class="p">&gt; </span>cargo run --release</pre></div>
+    </div>
+    <p class="note">macOS'ta geliştirilip test edildi. Windows ve Linux sürümleri yeni; geri bildirimlerin çok değerli. Linux'ta GTK 3 ve AppIndicator kütüphaneleri tepsi simgesi için gerekli.</p>
+    </details>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Parcel · MIT · © <a href="https://insya.com">Insya</a></span>
+    <nav>
+      <a href="https://yasinkuyu.net/parcel-kod-sunucu-deploy-yapay-zeka-ajanlari/" class="story">Neden yaptım</a>
+      <a href="https://github.com/parcelrs/parcel">GitHub</a>
+      <a href="https://github.com/parcelrs/parcel/issues">Sorun bildir</a>
+      <a href="https://github.com/parcelrs/parcel/blob/main/CONTRIBUTING.md">Katkıda bulun</a>
+      <a href="https://github.com/parcelrs/parcel/blob/main/SECURITY.md">Güvenlik</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Barcode for the label: fixed pattern, drawn once.
+  const svg = document.getElementById('barcode');
+  if (svg) {
+    const code = 'PRCL0001MIT';
+    let x = 0, bars = '';
+    for (const ch of code + code) {
+      const n = ch.charCodeAt(0);
+      for (let k = 0; k < 4; k++) {
+        const w = 1 + ((n >> k) & 1) + ((n >> (k + 2)) & 1);
+        if (k % 2 === 0) bars += `<rect x="${x}" y="0" width="${w}" height="44"/>`;
+        x += w + 1;
+      }
+    }
+    svg.setAttribute('viewBox', `0 0 ${x} 44`);
+    svg.innerHTML = bars;
+  }
+
+  // The packing stage is drawn at 900 px and scaled down to fit.
+  const sw = document.getElementById('stage-wrap'), st = document.getElementById('stage');
+  const fit = () => { const w = sw.clientWidth, sc = w < 700 ? w / 900 : Math.min(1.08, w / 780); st.style.setProperty('--s', sc); sw.style.setProperty('--s', sc); };
+  addEventListener('resize', fit); fit();
+
+  // Screens: a sliding pill over the tabs; the picture and its caption follow.
+  const look = document.getElementById('look');
+  if (look) {
+    const seg = look.querySelector('.seg'), pill = seg.querySelector('.seg-pill'), tabs = [...seg.querySelectorAll('button')];
+    const imgs = [...look.querySelectorAll('.frames img')], cap = document.getElementById('look-cap');
+    let cur = 0;
+    const place = () => { const b = tabs[cur]; pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft}px)`; };
+    const pick = k => {
+      cur = k;
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === k));
+      imgs.forEach((im, i) => im.classList.toggle('on', i === k));
+      cap.textContent = imgs[k].dataset.cap;
+      place();
+      const b = tabs[k]; seg.scrollTo({ left: b.offsetLeft - (seg.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+    seg.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const k = (cur + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; pick(k); tabs[k].focus(); } });
+    addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place); place();
+  }
+
+  // ---- Motion ----
+  if (document.documentElement.classList.contains('motion')) {
+    // Split headings into words so they can come in one by one.
+    // Chinese and Japanese have no spaces: the browser's own word breaker finds the words there.
+    const cjk = /[\u3040-\u30ff\u3400-\u9fff]/, seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }) : null;
+    const words = t => cjk.test(t) && seg ? [...seg.segment(t)].map(x => x.segment) : t.split(/(\s+)/);
+    document.querySelectorAll('h1, h2').forEach(h => {
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          words(n.textContent).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(part); return; }
+            const w = document.createElement('span'); w.className = 'w fx'; w.textContent = part; frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1) walk(n);
+      });
+      walk(h);
+    });
+
+    // Groups that come in together, staggered.
+    const groups = [
+      ['.hero', '.what, h1 .w, .lede, .stage .card, .cta, .fine'],
+      ...[...document.querySelectorAll('section, .get')].map(el => [el, '.eyebrow, h2 .w, .sub, .notes > div, .manifest .item, .care > div, details.talks, .tabs, .panel:not([hidden]), .note']),
+    ];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.fx').forEach(el => el.classList.add('in'));
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    groups.forEach(([root, sel]) => {
+      const r = typeof root === 'string' ? document.querySelector(root) : root;
+      r.querySelectorAll(sel).forEach((el, i) => { el.classList.add('fx'); el.style.setProperty('--i', i); });
+      io.observe(r);
+    });
+
+    // Big pictures rise in as they come into view.
+    const riser = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); riser.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('#look .frames, .pops, .phone-pair, .tray-shot, .track, .duo, .get .dl').forEach(el => { el.classList.add('rise'); riser.observe(el); });
+
+    // Numbers roll in like a till when they come into view.
+    const rollers = [...document.querySelectorAll('.roll')];
+    rollers.forEach(r => {
+      const text = r.textContent; r.setAttribute('aria-label', text); r.textContent = '';
+      let d = 0;
+      [...text].forEach(ch => {
+        if (!/\d/.test(ch)) { const t = document.createElement('span'); t.textContent = ch; t.setAttribute('aria-hidden', 'true'); r.append(t); return; }
+        const col = document.createElement('span'); col.className = 'dg'; col.setAttribute('aria-hidden', 'true');
+        for (let k = 0; k < 20; k++) { const i = document.createElement('i'); i.textContent = k % 10; col.append(i); }
+        col.dataset.to = 10 + +ch; col.style.setProperty('--d', d++);
+        r.append(col);
+      });
+    });
+    const spin = r => r.querySelectorAll('.dg').forEach(c => { c.style.transform = `translateY(${-c.dataset.to * 1.15}em)`; });
+    const tracked = new Set([...document.querySelectorAll('.track .roll')]);
+    const roller = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { spin(e.target); roller.unobserve(e.target); } }), { threshold: .6 });
+    rollers.filter(r => !tracked.has(r)).forEach(r => roller.observe(r));
+
+    // Packing: the five tools drop into a parcel, the flaps close, tape and app icon.
+    const stage = document.getElementById('stage'), packed = document.getElementById('packed');
+    const cardsEl = [...stage.querySelectorAll('.card')], itemsEl = [...stage.querySelectorAll('.pk')];
+    const bumpEl = stage.querySelector('.bump');
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const startT = k => `translate3d(${(k - 2) * 5}px, -170px, ${(k - 2) * 24}px)`;
+    const endT = k => `translate3d(${(k - 2) * 5}px, ${46 - k * 9}px, ${(k - 2) * 24}px)`;
+    const bump = () => bumpEl.animate([{ transform: 'none' }, { transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 280, easing: 'ease-out' });
+    const reset = () => {
+      stage.classList.add('resetting');
+      stage.classList.remove('sides', 'tops', 'taped', 'done');
+      void stage.offsetWidth;
+      stage.classList.remove('resetting');
+      packed.classList.remove('show');
+      cardsEl.forEach(c => { c.style.visibility = ''; });
+      itemsEl.forEach((it, k) => { it.getAnimations().forEach(a => a.cancel()); it.style.transform = startT(k); it.style.opacity = 0; });
+    };
+    const fly = async k => {
+      const card = cardsEl[k], it = itemsEl[k];
+      const a = card.getBoundingClientRect(), b = it.getBoundingClientRect();
+      const clone = card.cloneNode(true);
+      clone.classList.add('flying');
+      Object.assign(clone.style, { left: a.left + scrollX + 'px', top: a.top + scrollY + 'px', width: a.width + 'px', margin: 0, transformOrigin: '50% 50%' });
+      document.body.append(clone);
+      card.style.visibility = 'hidden';
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      const sc = Math.max(.5, b.width / a.width), tilt = (k - 2) * -2;
+      it.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 430, fill: 'forwards' });
+      await clone.animate([
+        { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${dx * .5}px, ${Math.min(dy * .5, 0) - 24}px) scale(${(1 + sc) / 2}) rotate(${tilt}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(${dx}px, ${dy}px) scale(${sc}) rotate(0deg)`, opacity: 0 },
+      ], { duration: 640, easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
+      clone.remove();
+      it.style.opacity = 1;
+      await it.animate([{ transform: startT(k) }, { transform: endT(k) }], { duration: 340, easing: 'cubic-bezier(.42,0,.72,.32)', fill: 'forwards' }).finished;
+    };
+    let running = false;
+    const play = async () => {
+      if (running) return; running = true;
+      reset();
+      await wait(250);
+      const drops = [];
+      for (let k = 0; k < cardsEl.length; k++) { drops.push(fly(k)); await wait(165); }
+      await Promise.all(drops);
+      bump();
+      await wait(90);
+      stage.classList.add('sides'); await wait(115);
+      stage.classList.add('tops'); await wait(295);
+      stage.classList.add('taped'); await wait(475);
+      stage.classList.add('done'); packed.classList.add('show');
+      await wait(460);
+      running = false;
+    };
+    reset();
+    const t0 = performance.now();
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      setTimeout(play, Math.max(0, 1300 - (performance.now() - t0)));
+    }, { threshold: .4 }).observe(stage);
+    document.getElementById('repack').addEventListener('click', play);
+
+    // Accounts: the automatic switch's notice comes and goes.
+    const pops = document.getElementById('pops');
+    if (pops) {
+      const loop = async () => { await wait(1200); pops.classList.add('toasted'); await wait(4200); pops.classList.remove('toasted'); await wait(1600); loop(); };
+      new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { obs.disconnect(); loop(); } }, { threshold: .4 }).observe(pops);
+    }
+
+    // Second opinion: Claude Code finishes, Codex reviews, the review is handed back like a parcel.
+    const duo = document.getElementById('duo');
+    if (duo) {
+      const q = sel => duo.querySelector(sel), all = sel => [...duo.querySelectorAll(sel)];
+      const corner = name => all('.corner > *').forEach(el => el.classList.toggle('show', el.classList.contains(name)));
+      const show = (sel, on = true) => all(sel).forEach(el => el.classList.toggle('show', on));
+      const press = async sel => { const el = q(sel); el.classList.add('press'); await wait(160); el.classList.remove('press'); };
+      const fly = async () => {
+        const box = duo.getBoundingClientRect(), a = q('.c-send').getBoundingClientRect(), b = q('#duo-cc .l-back').getBoundingClientRect();
+        const pk = q('.parcel');
+        const from = [a.left - box.left + a.width / 2 - 17, a.top - box.top + 30], to = [Math.max(20, b.left - box.left + 40), b.top - box.top - 4];
+        await pk.animate([
+          { opacity: 0, transform: `translate(${from[0]}px, ${from[1]}px) scale(.6)` },
+          { opacity: 1, transform: `translate(${from[0]}px, ${from[1] - 14}px) scale(1) rotate(-6deg)`, offset: .18 },
+          { opacity: 1, transform: `translate(${(from[0] + to[0]) / 2}px, ${Math.min(from[1], to[1]) - 70}px) rotate(8deg)`, offset: .6 },
+          { opacity: 0, transform: `translate(${to[0]}px, ${to[1]}px) scale(.7)` },
+        ], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
+      };
+      const run = async () => {
+        for (;;) {
+          duo.classList.remove('two'); show('.later', false); corner('c-ask');
+          await wait(1800); await press('.c-ask');
+          duo.classList.add('two'); show('.t-cx'); corner('c-work');
+          for (const k of [1, 2, 3, 4, 5, 6]) { await wait(k === 4 ? 1100 : 650); show('.l-cx' + k); }
+          await wait(500); corner('c-send');
+          await wait(1700); await press('.c-send');
+          // The landing spot is measured once it is laid out (it is hidden until now).
+          show('.l-back'); q('.l-back').style.visibility = 'hidden';
+          corner('c-sent'); await fly(); q('.l-back').style.visibility = '';
+          for (const k of [2, 3, 4]) { await wait(700); show('.l-back' + k); }
+          await wait(4200);
+        }
+      };
+      new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { obs.disconnect(); run(); } }, { threshold: .35 }).observe(duo);
+    }
+
+    // Screenshot: tilted back, flattens as it scrolls up; the label sticks on when it is flat.
+    const img = document.querySelector('.shot img.app'), label = document.querySelector('.label');
+    let ticking = false;
+    const tilt = () => {
+      ticking = false;
+      const r = img.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75)));
+      const e = 1 - Math.pow(1 - p, 3);
+      img.style.setProperty('--tilt', (22 * (1 - e)).toFixed(2) + 'deg');
+      img.style.setProperty('--sc', (0.92 + 0.08 * e).toFixed(4));
+      if (label && e > .97) label.classList.add('in');
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }, { passive: true });
+    addEventListener('resize', tilt);
+    tilt();
+
+    // Tracking: light the steps from "Picked up" to "Delivered".
+    const track = document.querySelector('.track');
+    const steps = [...track.querySelectorAll('li')].reverse();
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      steps.forEach((li, k) => setTimeout(() => {
+        li.classList.add('lit'); const r = li.querySelector('.roll'); if (r) spin(r);
+        if (k === steps.length - 1) track.classList.add('arrived');
+      }, 300 + k * 420));
+    }, { threshold: .5 }).observe(track);
+  }
+
+  // Language menu closes when you click elsewhere.
+  const lang = document.querySelector('.top .lang');
+  if (lang) document.addEventListener('click', e => { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+
+  // OS tabs: start on the visitor's system.
+  const btns = [...document.querySelectorAll('#os-tabs button')];
+  const pick = os => {
+    btns.forEach(b => b.setAttribute('aria-selected', b.dataset.os === os));
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.os !== os);
+  };
+  btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.os)));
+  const ua = navigator.userAgent;
+  const os = /Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
+  pick(os);
+
+  // Download: the main button offers the visitor's system, the line under it the others.
+  // A browser can't tell an Intel Mac from an Apple silicon one, so Macs get Apple silicon and the Intel link stays.
+  const dl = {
+    mac: ['Mac için indir', 'Apple silicon'],
+    intel: ['Mac için indir', 'Intel'],
+    win: ['Windows için indir', '64-bit'],
+    linux: ['Linux için indir', 'x86-64, .tar.gz'],
+  };
+  const main = document.getElementById('dl-main');
+  const link = document.querySelector(`.dl-other a[data-dl="${os}"]`);
+  if (main && link) {
+    main.href = link.href;
+    document.getElementById('dl-label').textContent = dl[os][0];
+    document.getElementById('dl-what').textContent = dl[os][1];
+    link.hidden = true;
+    const sep = link.nextElementSibling || link.previousElementSibling;
+    if (sep && sep.tagName === 'SPAN') sep.hidden = true;
+    document.querySelectorAll('.first-open').forEach(p => p.hidden = p.dataset.for !== os);
+  }
+
+  // Copy the commands without prompts and comments.
+  document.querySelectorAll('.term .copy').forEach(btn => btn.addEventListener('click', async () => {
+    const text = [...btn.parentElement.querySelector('pre').childNodes]
+      .filter(n => !(n.classList && (n.classList.contains('p') || n.classList.contains('c'))))
+      .map(n => n.textContent).join('')
+      .split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Kopyalandı'; }
+    catch { btn.textContent = 'Seçip kopyala'; }
+    setTimeout(() => btn.textContent = 'Kopyala', 1500);
+  }));
+})();
+</script>
+</body>
+</html>

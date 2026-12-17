@@ -16,6 +16,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://parcelrs.github.io/assets/banner.png">
 <meta name="theme-color" content="#ffffff">
+<link rel="alternate" hreflang="en" href="https://parcelrs.github.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://parcelrs.github.io/zh-cn/">
+<link rel="alternate" hreflang="es" href="https://parcelrs.github.io/es/">
+<link rel="alternate" hreflang="fr" href="https://parcelrs.github.io/fr/">
+<link rel="alternate" hreflang="pt-BR" href="https://parcelrs.github.io/pt-br/">
+<link rel="alternate" hreflang="de" href="https://parcelrs.github.io/de/">
+<link rel="alternate" hreflang="ja" href="https://parcelrs.github.io/ja/">
+<link rel="alternate" hreflang="tr" href="https://parcelrs.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://parcelrs.github.io/">
+<link rel="canonical" href="https://parcelrs.github.io/">
 <link rel="icon" type="image/png" href="assets/Parcel-128.png">
 <link rel="apple-touch-icon" href="assets/Parcel-128.png">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
@@ -51,6 +61,20 @@ code { font: .88em var(--mono); background: var(--bg-2); padding: 1px 5px; borde
 .top nav a { color: var(--ink-2); text-decoration: none; }
 .top nav a:hover { color: var(--ink); }
 .top nav .gh { display: inline-flex; padding: 4px; }
+.top .lang { position: relative; }
+.top .lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; color: var(--ink-2); font: 600 13px/1 var(--mono); padding: 6px 8px; border-radius: 8px; user-select: none; }
+.top .lang summary::-webkit-details-marker { display: none; }
+.top .lang summary:hover, .top .lang[open] summary { color: var(--ink); background: rgba(17,17,17,.06); }
+.top .lang summary svg { width: 17px; height: 17px; }
+.top .lang-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 196px; padding: 5px; background: rgba(255,255,255,.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 12px; box-shadow: 0 16px 40px -8px rgba(0,0,0,.18), 0 0 0 1px rgba(17,17,17,.07); display: grid; gap: 1px; z-index: 20; transform-origin: top right; }
+.motion .top .lang[open] .lang-menu { animation: lang-in .16s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes lang-in { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+.top .lang-menu a { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 7px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.2; }
+.top .lang-menu a small { margin-left: auto; font: 600 10.5px/1 var(--mono); color: var(--ink-3); letter-spacing: .04em; }
+.top .lang-menu a svg { width: 14px; height: 14px; color: var(--blue-ink); flex: none; }
+.top .lang-menu a:not([aria-current]) svg { visibility: hidden; }
+.top .lang-menu a:hover { background: rgba(17,17,17,.055); }
+.top .lang-menu a[aria-current] { font-weight: 600; }
 .top nav .gh svg { width: 20px; height: 20px; }
 @media (max-width: 680px) { .top nav .hide-sm { display: none; } }
 
@@ -100,6 +124,8 @@ code { font: .88em var(--mono); background: var(--bg-2); padding: 1px 5px; borde
 }
 .what { display: inline-block; font: 600 13px/1 var(--mono); letter-spacing: .04em; color: var(--blue-ink); background: var(--blue-2); padding: 7px 12px; border-radius: 999px; margin-bottom: 22px; }
 h1 { font: 800 clamp(38px, 5.6vw, 70px)/1.04 var(--sans); letter-spacing: -.035em; margin: 0 auto; max-width: 17ch; text-wrap: balance; }
+html:lang(ja) h1, html:lang(zh-CN) h1 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.18; letter-spacing: 0; }
+html:lang(ja) h2, html:lang(zh-CN) h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; letter-spacing: 0; }
 .lede { text-wrap: balance; font-size: clamp(18px, 2.1vw, 21px); color: var(--ink-2); max-width: 720px; margin: 22px auto 0; }
 
 /* The equation */
@@ -227,7 +253,7 @@ footer a:hover { color: var(--ink); }
 .card small { font-size: 12.5px; color: var(--ink-3); line-height: 1.3; }
 .card.flying { position: absolute; z-index: 60; pointer-events: none; box-shadow: 0 16px 30px -16px rgba(0,0,0,.35); }
 .lift, .bump { position: absolute; inset: 0; transform-style: preserve-3d; }
-.lift { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.lift { transition: transform .32s cubic-bezier(.45,0,.3,1); }
 .scene { position: absolute; left: 450px; top: 330px; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(-32deg) scale3d(1.32, 1.32, 1.32); }
 .scene > div { position: absolute; left: 0; top: 0; }
 .face, .flap { border: 1.5px solid rgba(90,55,20,.32); }
@@ -238,15 +264,15 @@ footer a:hover { color: var(--ink); }
 .f-right { transform: rotateY(90deg) translateZ(120px); }
 .f-bottom { width: 240px; height: 170px; margin: -85px 0 0 -120px; transform: rotateX(-90deg) translateZ(75px); background: #9f6d37; }
 .floor { width: 460px; height: 380px; margin: -190px 0 0 -230px; transform: translateY(77px) rotateX(90deg); background: radial-gradient(closest-side, rgba(17,17,17,.2), rgba(17,17,17,.07) 55%, transparent); }
-.flap { background: linear-gradient(180deg, #e6b979, #dcaa6c); transition: transform .55s cubic-bezier(.55,0,.25,1.25); }
+.flap { background: linear-gradient(180deg, #e6b979, #dcaa6c); transition: transform .29s cubic-bezier(.45,0,.22,1); }
 .fl-l, .fl-r { width: 170px; height: 120px; margin: -60px 0 0 -85px; }
 .fl-l { --a: 90deg; transform: translate3d(-120px,-75px,0) rotateZ(var(--a)) rotateY(90deg) translateY(-60px); }
 .fl-r { --a: -90deg; transform: translate3d(120px,-75px,0) rotateZ(var(--a)) rotateY(90deg) translateY(-60px); }
 .fl-f, .fl-b { width: 240px; height: 85px; margin: -42.5px 0 0 -120px; }
 .fl-f { --a: 90deg; transform: translate3d(0,-76.5px,85px) rotateX(var(--a)) translateY(-42.5px); }
 .fl-b { --a: -90deg; transform: translate3d(0,-76.5px,-85px) rotateX(var(--a)) translateY(-42.5px); }
-.tape { width: 254px; height: 42px; margin: -21px 0 0 -127px; --t: 1; transform-origin: 0 50%; transform: translate3d(0,-78.5px,0) rotateX(90deg) scaleX(var(--t)); background: linear-gradient(90deg, rgba(246,214,140,.95), rgba(240,203,120,.95)); transition: transform .5s cubic-bezier(.6,0,.3,1); box-shadow: inset 0 0 0 1px rgba(120,80,20,.15); }
-.f-left .tp, .f-right .tp { position: absolute; left: 50%; top: 0; width: 42px; height: 38px; margin-left: -21px; transform-origin: 50% 0; --t: 1; transform: scaleY(var(--t)); background: rgba(243,208,132,.95); transition: transform .3s ease .42s; }
+.tape { width: 254px; height: 42px; margin: -21px 0 0 -127px; --t: 1; transform-origin: 0 50%; transform: translate3d(0,-78.5px,0) rotateX(90deg) scaleX(var(--t)); background: linear-gradient(90deg, rgba(246,214,140,.95), rgba(240,203,120,.95)); transition: transform .21s cubic-bezier(.6,0,.3,1); box-shadow: inset 0 0 0 1px rgba(120,80,20,.15); }
+.f-left .tp, .f-right .tp { position: absolute; left: 50%; top: 0; width: 42px; height: 38px; margin-left: -21px; transform-origin: 50% 0; --t: 1; transform: scaleY(var(--t)); background: rgba(243,208,132,.95); transition: transform .09s ease .2s; }
 .lbl { position: absolute; left: 50%; top: 50%; width: 136px; margin: -40px 0 0 -68px; background: #fff; border: 1.5px solid var(--ink); border-radius: 5px; padding: 7px 8px 6px; transform: rotate(-3deg); font: 600 8.5px/1.2 var(--mono); color: var(--ink); transition: opacity .2s ease, transform .4s cubic-bezier(.3,1.5,.5,1); }
 .lbl .r { display: flex; align-items: center; gap: 5px; }
 .lbl img { width: 14px; height: 14px; }
@@ -265,8 +291,16 @@ footer a:hover { color: var(--ink); }
 .motion .stage:not(.tops) .fl-f { --a: -36deg; }
 .motion .stage:not(.tops) .fl-b { --a: 36deg; }
 .motion .stage:not(.taped) .tape, .motion .stage:not(.taped) .tp { --t: 0; }
-.motion .stage:not(.labeled) .lbl { opacity: 0; transform: rotate(-14deg) scale(1.7); }
-.motion .stage.done .lift { transform: translateY(-76px); }
+.motion .lbl { display: none; }
+.motion .stage.done .lift { transform: translateY(-86px) scale3d(0,0,0); }
+.motion .stage::after {
+  content: ""; position: absolute; inset: 85px 300px; pointer-events: none;
+  background: url("assets/Parcel-1024.png") center / contain no-repeat;
+  opacity: 0; transform: scale(.72);
+  transition: opacity .16s ease, transform .32s cubic-bezier(.2,.8,.3,1);
+}
+.motion .stage.done::after { opacity: 1; transform: scale(1); transition-delay: .12s; }
+.stage.resetting *, .stage.resetting::after { transition: none !important; }
 .motion .packed { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .5s ease; }
 .motion .packed.show { opacity: 1; transform: none; }
 .motion .stage.done ~ .packed { opacity: 1; }
@@ -409,6 +443,7 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
       <a href="#hooks" class="hide-sm">Agents</a>
       <a href="#track" class="hide-sm">Shipping</a>
       <a href="#phone" class="hide-sm">iPhone</a>
+      <details class="lang"><summary aria-label="Language" title="Language"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></g></svg><span>EN</span></summary><div class="lang-menu"><a href="/" hreflang="en" lang="en" aria-current="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>English</span><small>EN</small></a><a href="/zh-cn/" hreflang="zh-CN" lang="zh-CN"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>简体中文</span><small></small></a><a href="/es/" hreflang="es" lang="es"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Español</span><small>ES</small></a><a href="/fr/" hreflang="fr" lang="fr"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Français</span><small>FR</small></a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Português</span><small>PT</small></a><a href="/de/" hreflang="de" lang="de"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Deutsch</span><small>DE</small></a><a href="/ja/" hreflang="ja" lang="ja"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>日本語</span><small></small></a><a href="/tr/" hreflang="tr" lang="tr"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5 10 17.5 19 7"/></svg><span>Türkçe</span><small>TR</small></a></div></details>
       <a href="https://github.com/parcelrs/parcel" class="gh" aria-label="Source on GitHub" title="Source on GitHub"><svg><use href="#i-github"/></svg></a>
       <a class="btn sm primary" href="#get">Download</a>
     </nav>
@@ -768,6 +803,7 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   <div class="wrap">
     <span>Parcel · MIT · © <a href="https://insya.com">Insya</a></span>
     <nav>
+      <a href="https://yasinkuyu.net/en/parcel-code-servers-deploys-ai-agents/" class="story">Why I built it</a>
       <a href="https://github.com/parcelrs/parcel">GitHub</a>
       <a href="https://github.com/parcelrs/parcel/issues">Report a problem</a>
       <a href="https://github.com/parcelrs/parcel/blob/main/CONTRIBUTING.md">Contribute</a>
@@ -823,11 +859,14 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
   // ---- Motion ----
   if (document.documentElement.classList.contains('motion')) {
     // Split headings into words so they can come in one by one.
+    // Chinese and Japanese have no spaces: the browser's own word breaker finds the words there.
+    const cjk = /[\u3040-\u30ff\u3400-\u9fff]/, seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }) : null;
+    const words = t => cjk.test(t) && seg ? [...seg.segment(t)].map(x => x.segment) : t.split(/(\s+)/);
     document.querySelectorAll('h1, h2').forEach(h => {
       const walk = node => [...node.childNodes].forEach(n => {
         if (n.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(part => {
+          words(n.textContent).forEach(part => {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.append(part); return; }
             const w = document.createElement('span'); w.className = 'w fx'; w.textContent = part; frag.append(w);
@@ -876,16 +915,19 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
     const roller = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { spin(e.target); roller.unobserve(e.target); } }), { threshold: .6 });
     rollers.filter(r => !tracked.has(r)).forEach(r => roller.observe(r));
 
-    // Packing: the five tools drop into a parcel, the flaps close, tape, label.
+    // Packing: the five tools drop into a parcel, the flaps close, tape and app icon.
     const stage = document.getElementById('stage'), packed = document.getElementById('packed');
     const cardsEl = [...stage.querySelectorAll('.card')], itemsEl = [...stage.querySelectorAll('.pk')];
     const bumpEl = stage.querySelector('.bump');
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const startT = k => `translate3d(${(k - 2) * 5}px, -170px, ${(k - 2) * 24}px)`;
     const endT = k => `translate3d(${(k - 2) * 5}px, ${46 - k * 9}px, ${(k - 2) * 24}px)`;
-    const bump = () => bumpEl.animate([{ transform: 'none' }, { transform: 'translateY(5px) scaleY(.985)' }, { transform: 'none' }], { duration: 280, easing: 'ease-out' });
+    const bump = () => bumpEl.animate([{ transform: 'none' }, { transform: 'translateY(2px)' }, { transform: 'none' }], { duration: 280, easing: 'ease-out' });
     const reset = () => {
-      stage.classList.remove('sides', 'tops', 'taped', 'labeled', 'done');
+      stage.classList.add('resetting');
+      stage.classList.remove('sides', 'tops', 'taped', 'done');
+      void stage.offsetWidth;
+      stage.classList.remove('resetting');
       packed.classList.remove('show');
       cardsEl.forEach(c => { c.style.visibility = ''; });
       itemsEl.forEach((it, k) => { it.getAnimations().forEach(a => a.cancel()); it.style.transform = startT(k); it.style.opacity = 0; });
@@ -899,17 +941,16 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
       document.body.append(clone);
       card.style.visibility = 'hidden';
       const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
-      const sc = Math.max(.5, b.width / a.width), tilt = (k - 2) * -5;
+      const sc = Math.max(.5, b.width / a.width), tilt = (k - 2) * -2;
       it.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 430, fill: 'forwards' });
       await clone.animate([
         { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1 },
-        { transform: `translate(${dx * .5}px, ${Math.min(dy * .5, 0) - 40}px) scale(${(1 + sc) / 2}) rotate(${tilt}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(${dx * .5}px, ${Math.min(dy * .5, 0) - 24}px) scale(${(1 + sc) / 2}) rotate(${tilt}deg)`, opacity: 1, offset: .55 },
         { transform: `translate(${dx}px, ${dy}px) scale(${sc}) rotate(0deg)`, opacity: 0 },
       ], { duration: 640, easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
       clone.remove();
       it.style.opacity = 1;
-      await it.animate([{ transform: startT(k) }, { transform: endT(k) }], { duration: 420, easing: 'cubic-bezier(.55,0,.9,.4)', fill: 'forwards' }).finished;
-      bump();
+      await it.animate([{ transform: startT(k) }, { transform: endT(k) }], { duration: 340, easing: 'cubic-bezier(.42,0,.72,.32)', fill: 'forwards' }).finished;
     };
     let running = false;
     const play = async () => {
@@ -917,14 +958,15 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
       reset();
       await wait(250);
       const drops = [];
-      for (let k = 0; k < cardsEl.length; k++) { drops.push(fly(k)); await wait(300); }
+      for (let k = 0; k < cardsEl.length; k++) { drops.push(fly(k)); await wait(165); }
       await Promise.all(drops);
-      await wait(180);
-      stage.classList.add('sides'); await wait(420);
-      stage.classList.add('tops'); await wait(520);
-      stage.classList.add('taped'); await wait(780);
-      stage.classList.add('labeled'); bump(); await wait(380);
+      bump();
+      await wait(90);
+      stage.classList.add('sides'); await wait(115);
+      stage.classList.add('tops'); await wait(295);
+      stage.classList.add('taped'); await wait(475);
       stage.classList.add('done'); packed.classList.add('show');
+      await wait(460);
       running = false;
     };
     reset();
@@ -1007,6 +1049,10 @@ html:not(.motion) .duo .corner .c-send { display: inline-flex; }
       }, 300 + k * 420));
     }, { threshold: .5 }).observe(track);
   }
+
+  // Language menu closes when you click elsewhere.
+  const lang = document.querySelector('.top .lang');
+  if (lang) document.addEventListener('click', e => { if (lang.open && !lang.contains(e.target)) lang.open = false; });
 
   // OS tabs: start on the visitor's system.
   const btns = [...document.querySelectorAll('#os-tabs button')];
